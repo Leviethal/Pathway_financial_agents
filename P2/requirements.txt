@@ -1,0 +1,5 @@
+# Tested target versions for the MVP
+pathway==0.33.0
+river==0.26.1
+lightgbm==4.7.0
+numpy>=1.26,<3

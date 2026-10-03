@@ -1,0 +1,42 @@
+{
+  "name": "Synthetic Real-Time Fraud Detection Dataset \u2014 Big",
+  "seed": 20261003,
+  "transactions": 200000,
+  "customers": 5000,
+  "merchants": 2500,
+  "devices": 9000,
+  "labels": {
+    "0": 185044,
+    "1": 14956
+  },
+  "scenario_counts": {
+    "NORMAL": 179991,
+    "CARD_TESTING": 1973,
+    "LEGIT_NOVEL": 5053,
+    "VELOCITY_BURST": 2795,
+    "ACCOUNT_TAKEOVER": 3609,
+    "MERCHANT_ABUSE": 1021,
+    "IMPOSSIBLE_TRAVEL": 1646,
+    "BLACKLISTED_COUNTERPARTY": 1155,
+    "SANCTIONS_HIT": 789,
+    "MULE_RING": 1968
+  },
+  "time_range": {
+    "start": "2026-07-01T00:00:00Z",
+    "end": "2026-08-11T04:44:25Z"
+  },
+  "files": {
+    "transactions.jsonl": "Main transaction stream. Directly compatible with app.py/simulate.py schema.",
+    "labels.jsonl": "Delayed fraud/legitimate outcomes keyed by transaction_id.",
+    "profiles.json": "Customer enrichment/profile state.",
+    "screening.json": "Resolved sanctions/blacklist hot-path state.",
+    "merchants.json": "Merchant enrichment table.",
+    "devices.json": "Device enrichment table.",
+    "watchlist_updates.jsonl": "Synthetic live sanctions/blacklist changes.",
+    "profile_updates.jsonl": "Synthetic KYC/profile updates.",
+    "consortium_patterns.jsonl": "External network-pattern feed.",
+    "ground_truth_cases.jsonl": "Fraud-only ground truth case metadata.",
+    "sample_live/transactions.jsonl": "First 3,000 transactions for a fast streaming demo.",
+    "sample_live/labels.jsonl": "Matching delayed labels for the 3,000-event sample."
+  }
+}

@@ -1,0 +1,4062 @@
+{
+  "SANC0001": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0002": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0003": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0004": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0005": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0006": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0007": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0008": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0009": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0010": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0011": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0012": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0013": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0014": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0015": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0016": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0017": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0018": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0019": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0020": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0021": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0022": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0023": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0024": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0025": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0026": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0027": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0028": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0029": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0030": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0031": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0032": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0033": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0034": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0035": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0036": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0037": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0038": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0039": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0040": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0041": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0042": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0043": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0044": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0045": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0046": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0047": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0048": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0049": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0050": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0051": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0052": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0053": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0054": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0055": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0056": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0057": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0058": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0059": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0060": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0061": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0062": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0063": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0064": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0065": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0066": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0067": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0068": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0069": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0070": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0071": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0072": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0073": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0074": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0075": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0076": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0077": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0078": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0079": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0080": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0081": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0082": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0083": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0084": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0085": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0086": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0087": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0088": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0089": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0090": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0091": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0092": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0093": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0094": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0095": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0096": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0097": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0098": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0099": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0100": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0101": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0102": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0103": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0104": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0105": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0106": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0107": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0108": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0109": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0110": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0111": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0112": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0113": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0114": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0115": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0116": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0117": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0118": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0119": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "SANC0120": {
+    "sanctioned": true,
+    "blacklisted": false,
+    "source": "synthetic_sanctions_feed",
+    "list_version": "SAN-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0001": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0002": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0003": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0004": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0005": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0006": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0007": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0008": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0009": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0010": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0011": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0012": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0013": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0014": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0015": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0016": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0017": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0018": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0019": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0020": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0021": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0022": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0023": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0024": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0025": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0026": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0027": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0028": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0029": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0030": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0031": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0032": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0033": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0034": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0035": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0036": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0037": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0038": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0039": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0040": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0041": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0042": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0043": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0044": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0045": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0046": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0047": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0048": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0049": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0050": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0051": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0052": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0053": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0054": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0055": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0056": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0057": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0058": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0059": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0060": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0061": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0062": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0063": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0064": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0065": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0066": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0067": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0068": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0069": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0070": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0071": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0072": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0073": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0074": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0075": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0076": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0077": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0078": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0079": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0080": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0081": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0082": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0083": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0084": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0085": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0086": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0087": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0088": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0089": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0090": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0091": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0092": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0093": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0094": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0095": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0096": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0097": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0098": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0099": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0100": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0101": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0102": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0103": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0104": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0105": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0106": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0107": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0108": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0109": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0110": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0111": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0112": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0113": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0114": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0115": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0116": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0117": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0118": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0119": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0120": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0121": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0122": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0123": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0124": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0125": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0126": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0127": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0128": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0129": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0130": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0131": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0132": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0133": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0134": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0135": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0136": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0137": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0138": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0139": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0140": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0141": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0142": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0143": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0144": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0145": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0146": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0147": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0148": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0149": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0150": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0151": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0152": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0153": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0154": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0155": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0156": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0157": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0158": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0159": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0160": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0161": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0162": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0163": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0164": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0165": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0166": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0167": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0168": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0169": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0170": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0171": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0172": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0173": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0174": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0175": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0176": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0177": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0178": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0179": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0180": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0181": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0182": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0183": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0184": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0185": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0186": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0187": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0188": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0189": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0190": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0191": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0192": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0193": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0194": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0195": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0196": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0197": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0198": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0199": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0200": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0201": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0202": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0203": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0204": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0205": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0206": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0207": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0208": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0209": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0210": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0211": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0212": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0213": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0214": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0215": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0216": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0217": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0218": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0219": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0220": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0221": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0222": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0223": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0224": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0225": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0226": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0227": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0228": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0229": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0230": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0231": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0232": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0233": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0234": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0235": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0236": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0237": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0238": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0239": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0240": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0241": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0242": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0243": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0244": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0245": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0246": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0247": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0248": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0249": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0250": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0251": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0252": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0253": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0254": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0255": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0256": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0257": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0258": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0259": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0260": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0261": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0262": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0263": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0264": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0265": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0266": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0267": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0268": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0269": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0270": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0271": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0272": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0273": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0274": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0275": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0276": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0277": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0278": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0279": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0280": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0281": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0282": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0283": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0284": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0285": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0286": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0287": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0288": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0289": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0290": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0291": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0292": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0293": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0294": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0295": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0296": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0297": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0298": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0299": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0300": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0301": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0302": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0303": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0304": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0305": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0306": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0307": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0308": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0309": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0310": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0311": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0312": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0313": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0314": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0315": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0316": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0317": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0318": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0319": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0320": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0321": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0322": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0323": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0324": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0325": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0326": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0327": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0328": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0329": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0330": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0331": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0332": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0333": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0334": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0335": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0336": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0337": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0338": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0339": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0340": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0341": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0342": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0343": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0344": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0345": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0346": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0347": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0348": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0349": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0350": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0351": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0352": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0353": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0354": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0355": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0356": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0357": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0358": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0359": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0360": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0361": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0362": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0363": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0364": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0365": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0366": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0367": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0368": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0369": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0370": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0371": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0372": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0373": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0374": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0375": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0376": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0377": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0378": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0379": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0380": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0381": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0382": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0383": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0384": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0385": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0386": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0387": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0388": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0389": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0390": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0391": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0392": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0393": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0394": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0395": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0396": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0397": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0398": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "fraud_ops",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0399": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "RISK0400": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "consortium_pattern_feed",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000538": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000625": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002054": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004059": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001029": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001719": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001162": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001776": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004986": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001882": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004648": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003903": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004385": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001186": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002537": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002042": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000403": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002434": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001082": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002733": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003055": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001449": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001697": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000519": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001389": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004888": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001946": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001934": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003641": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001138": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002691": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000965": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000214": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001281": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004199": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000227": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003930": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003938": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000762": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003554": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004188": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002121": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004772": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004759": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002450": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004577": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001436": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001221": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002430": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003855": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000972": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003763": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002871": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003869": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A000578": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003652": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A001908": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A003601": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A002675": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  },
+  "A004733": {
+    "sanctioned": false,
+    "blacklisted": true,
+    "source": "internal_watchlist",
+    "list_version": "BL-2026-10-01",
+    "freshness_ts": "2026-09-29T00:00:00Z"
+  }
+}
