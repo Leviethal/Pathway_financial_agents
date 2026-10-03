@@ -1,4 +1,6 @@
 from datetime import datetime,timezone
+import os
+from pathlib import Path
 
 import pathway as pw
 
@@ -114,3 +116,16 @@ def create_transaction_stream(
     )
 
     return transactions
+
+
+def create_csv_transaction_stream(path=None, mode="streaming"):
+    """Read transaction events from a Pathway CSV connector."""
+    source = Path(path or os.getenv("TRANSACTION_SOURCE", "data/streams/transactions"))
+    if not source.exists():
+        raise FileNotFoundError(f"Transaction source does not exist: {source}")
+    if source.is_file() and mode == "streaming":
+        raise ValueError("Streaming transaction input must be a directory of CSV batches")
+    transactions = pw.io.csv.read(str(source), schema=TransactionSchema, mode=mode)
+    return transactions.with_columns(
+        event_time=pw.this.event_time_ms.dt.utc_from_timestamp(unit="ms")
+    )

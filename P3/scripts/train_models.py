@@ -1,9 +1,10 @@
 """Offline model training entry point."""
 
+from src.models.train import train
+
 
 def main():
-    # TODO: Train initial fraud models.
-    pass
+    train()
 
 
 if __name__=="__main__":
