@@ -19,13 +19,16 @@ def _make_decision(
 
     risk_score=float(risk_score or 0)
 
+    if risk_score>=DECISION_THRESHOLDS.get("lock", 1.01):
+        return "LOCK",rule_reason or "CRITICAL_RISK"
+
     if risk_score>=DECISION_THRESHOLDS["decline"]:
         return "DECLINE",rule_reason or "VERY_HIGH_RISK"
 
     if risk_score>=DECISION_THRESHOLDS["review"]:
         return "HOLD",rule_reason or "HIGH_RISK"
 
-    if risk_score>=DECISION_THRESHOLDS["allow"]:
+    if risk_score>=DECISION_THRESHOLDS.get("flag", 0.30):
         return "FLAG",rule_reason or "MEDIUM_RISK"
 
     return "ALLOW","LOW_RISK"

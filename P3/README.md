@@ -1803,3 +1803,37 @@ oversight, validation, and final SAR review
 The LLM is therefore an **investigation assistant**, not the transaction decision-maker.
 
 The machine decision is deterministic, fast, auditable, and independent of the asynchronous investigation path.
+
+# 54. Run and Test the Demo
+
+Run the commands from the `P3` directory. Pathway requires a supported Linux
+runtime; on Windows use WSL 2 or Docker Desktop with its Linux engine. Detailed
+startup and recovery instructions are in [`docs/runbook.md`](docs/runbook.md).
+
+For a local Linux or WSL 2 run:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python scripts/create_reference_data.py
+python -m scripts.train_models
+python -m scripts.generate_data --rows 1000
+TRANSACTION_SOURCE=data/streams/transactions python -m src.pipeline
+```
+
+Stop the pipeline with Ctrl+C. It writes decisions and feature snapshots under
+`output/`. To run checks in a second shell from `P3`:
+
+While it is running, generate another uniquely named batch with
+`python -m scripts.generate_data --rows 100` to check that the stream updates.
+
+```bash
+python -m compileall -q src scripts
+python -m pytest -q
+```
+
+For Docker Desktop, copy `.env.example` to `.env`, generate the input batch with
+`python -m scripts.generate_data --rows 1000`, then run `docker compose up --build`.
+Use `docker compose down` to stop and remove the container.

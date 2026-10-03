@@ -1,4 +1,12 @@
+from pathlib import Path
+
 import pathway as pw
+import yaml
+
+with (Path(__file__).parents[2] / "config" / "thresholds.yaml").open(encoding="utf-8") as _stream:
+    _THRESHOLDS = yaml.safe_load(_stream)
+_RULE_LIMITS = _THRESHOLDS["velocity"]
+_RULE_LIMITS.update(_THRESHOLDS.get("rules", {}))
 
 
 def _evaluate_rules(
@@ -25,23 +33,23 @@ def _evaluate_rules(
     if screening_hit:
         return 1.0,"SCREENING_HIT"
 
-    if amount>=50000:
+    if amount>=_RULE_LIMITS.get("high_amount", 50000):
         risk+=0.30
         reasons.append("HIGH_AMOUNT")
 
-    if transaction_count>=10:
+    if transaction_count>=_RULE_LIMITS.get("transactions_5min", 10):
         risk+=0.20
         reasons.append("HIGH_VELOCITY")
 
-    if unique_receivers>=8:
+    if unique_receivers>=_RULE_LIMITS.get("unique_receivers", 8):
         risk+=0.15
         reasons.append("HIGH_FANOUT")
 
-    if fanout>=8:
+    if fanout>=_RULE_LIMITS.get("fanout", 8):
         risk+=0.15
         reasons.append("GRAPH_FANOUT")
 
-    if fanin>=8:
+    if fanin>=_RULE_LIMITS.get("fanin", 8):
         risk+=0.15
         reasons.append("GRAPH_FANIN")
 

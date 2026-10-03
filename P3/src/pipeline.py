@@ -1,7 +1,8 @@
 import pathway as pw
 from pathlib import Path
+import os
 
-from src.ingestion.transactions import create_transaction_stream
+from src.ingestion.transactions import create_transaction_stream,create_csv_transaction_stream
 from src.schemas import ProfileSchema,MerchantSchema,ScreeningSchema
 from src.enrichment.enrichment import enrich_transactions
 from src.screening.hot_path import apply_screening
@@ -16,16 +17,24 @@ from src.features.graph import (
     create_graph_state,
     create_point_in_time_graph_features
 )
+from src.features.velocity import calculate_velocity
 from src.models.fraud_model import predict_raw,predict_calibrated
 from src.models.anomaly import anomaly_score
 from src.decision.rules import rule_risk,rule_reason
 from src.decision.risk_fusion import fuse_risk
 from src.decision.decision_engine import decision_action,decision_reason
+from src.decision.action_gateway import action_status,analyst_review_required
 
 def load_reference_data():
-    profiles=pw.io.csv.read("data/reference/profiles.csv",schema=ProfileSchema,mode="static")
-    merchants=pw.io.csv.read("data/reference/merchants.csv",schema=MerchantSchema,mode="static")
-    screening=pw.io.csv.read("data/reference/screening.csv",schema=ScreeningSchema,mode="static")
+    profiles_path=Path(os.getenv("PROFILE_SOURCE", "data/reference/profiles.csv"))
+    merchants_path=Path(os.getenv("MERCHANT_SOURCE", "data/reference/merchants.csv"))
+    profiles_mode="streaming" if profiles_path.is_dir() else "static"
+    merchants_mode="streaming" if merchants_path.is_dir() else "static"
+    profiles=pw.io.csv.read(str(profiles_path),schema=ProfileSchema,mode=profiles_mode)
+    merchants=pw.io.csv.read(str(merchants_path),schema=MerchantSchema,mode=merchants_mode)
+    screening_path=Path(os.getenv("SCREENING_SOURCE", "data/reference/screening.csv"))
+    screening_mode="streaming" if screening_path.is_dir() else "static"
+    screening=pw.io.csv.read(str(screening_path),schema=ScreeningSchema,mode=screening_mode)
     return profiles,merchants,screening
 
 
@@ -33,7 +42,8 @@ def create_decision_input(
     screened,
     point_features,
     point_fanout,
-    point_fanin
+    point_fanin,
+    velocity_features
 ):
     result=(
         screened
@@ -51,6 +61,22 @@ def create_decision_input(
             unique_receivers=pw.right.unique_receivers,
             unique_devices=pw.right.unique_devices,
             unique_ips=pw.right.unique_ips,
+        )
+    )
+
+    result=(
+        result
+        .join(
+            velocity_features,
+            result.sender_account_id==velocity_features.account_id,
+            result.event_time==velocity_features.event_time,
+            how=pw.JoinMode.LEFT
+        )
+        .select(
+            *pw.left,
+            inflow=pw.right.inflow,
+            outflow=pw.right.outflow,
+            velocity=pw.right.velocity,
         )
     )
 
@@ -161,7 +187,7 @@ def create_decision_input(
         )
     )
 
-    return result.with_columns(
+    result=result.with_columns(
         decision=decision_action(
             pw.this.screening_hit,
             pw.this.risk_score,
@@ -173,13 +199,26 @@ def create_decision_input(
             pw.this.rule_reason,
         ),
     )
+    return result.with_columns(
+        action_status=action_status(pw.this.decision),
+        analyst_review_required=analyst_review_required(pw.this.decision),
+        evidence=pw.this.rule_reason,
+        model_version="lightgbm_fraud.txt",
+        rule_version="rules-v1",
+        screening_version=pw.coalesce(
+            pw.this.sender_list_type,
+            pw.coalesce(pw.this.receiver_list_type, "none")
+        ),
+    )
 
 def main():
     Path("output").mkdir(parents=True,exist_ok=True)
 
-    transactions=create_transaction_stream(
-        input_rate=20,
-        nb_rows=None
+    transaction_source=os.getenv("TRANSACTION_SOURCE")
+    transactions=(
+        create_csv_transaction_stream(transaction_source, mode="streaming")
+        if transaction_source
+        else create_transaction_stream(input_rate=20, nb_rows=None)
     )
 
     profiles,merchants,screening=load_reference_data()
@@ -219,11 +258,14 @@ def main():
         graph_input
     )
 
+    velocity_features=calculate_velocity(feature_input)
+
     decision_input=create_decision_input(
         screened,
         point_features,
         point_fanout,
-        point_fanin
+        point_fanin,
+        velocity_features
     )
 
     pw.io.csv.write(
@@ -259,6 +301,11 @@ def main():
     pw.io.csv.write(
         point_fanin,
         "output/point_fanin.csv"
+    )
+
+    pw.io.csv.write(
+        velocity_features,
+        "output/velocity_features.csv"
     )
 
     pw.io.csv.write(

@@ -11,10 +11,17 @@ velocity:
   transactions_5min: 10
   amount_5min: 100000
 
+rules:
+  high_amount: 50000
+  unique_receivers: 8
+  fanout: 8
+  fanin: 8
+
 decision:
+  lock: 0.99
   decline: 0.90
   review: 0.70
-  allow: 0.70
+  flag: 0.30
 
 fusion:
   model: 0.45

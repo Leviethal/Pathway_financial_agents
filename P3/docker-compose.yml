@@ -6,4 +6,6 @@ services:
     volumes:
       - ./data:/app/data
       - ./artifacts:/app/artifacts
+      - ./models:/app/models
+      - ./output:/app/output
     restart: unless-stopped

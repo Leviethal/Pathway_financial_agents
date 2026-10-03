@@ -9,14 +9,16 @@ import pathway as pw
 MODEL_PATH=Path("models/lightgbm_fraud.txt")
 CALIBRATOR_PATH=Path("models/calibrator.joblib")
 
+ACTIVE_POINTER=Path("models/registry/active.json")
+if ACTIVE_POINTER.exists():
+    import json
+    active_version=json.loads(ACTIVE_POINTER.read_text(encoding="utf-8"))["version"]
+    active_dir=Path("models/registry")/str(active_version)
+    MODEL_PATH=active_dir/"lightgbm_fraud.txt"
+    CALIBRATOR_PATH=active_dir/"calibrator.joblib"
 
-MODEL=lgb.Booster(
-    model_file=str(MODEL_PATH)
-)
-
-CALIBRATOR=joblib.load(
-    CALIBRATOR_PATH
-)
+MODEL=lgb.Booster(model_file=str(MODEL_PATH))
+CALIBRATOR=joblib.load(CALIBRATOR_PATH)
 
 
 FEATURES=[
