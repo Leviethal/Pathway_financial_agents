@@ -1,0 +1,24 @@
+application:
+  name: fraud_detection
+  environment: development
+
+streaming:
+  mode: simulated
+  event_time_column: timestamp
+
+features:
+  window_minutes: 5
+
+models:
+  fraud_classifier: lightgbm
+  anomaly_detector: river
+  calibration: isotonic
+
+decision:
+  enable_rules: true
+  enable_model: true
+  enable_anomaly_detection: true
+
+observability:
+  enable_metrics: true
+  enable_latency_tracking: true

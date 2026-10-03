@@ -1,0 +1,4 @@
+account_id,party_id,entity_name,screening_status,list_type,list_version
+ACC_00004,P_00004,Raj Patel,hit,sanctions,v1
+ACC_00017,P_00017,John Doe,hit,blacklist,v1
+ACC_00099,P_00099,Example Entity,clear,none,v1

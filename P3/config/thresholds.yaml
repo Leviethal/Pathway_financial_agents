@@ -1,0 +1,23 @@
+fraud:
+  low: 0.30
+  medium: 0.60
+  high: 0.80
+
+anomaly:
+  warning: 0.50
+  high: 0.75
+
+velocity:
+  transactions_5min: 10
+  amount_5min: 100000
+
+decision:
+  decline: 0.90
+  review: 0.70
+  allow: 0.70
+
+fusion:
+  model: 0.45
+  anomaly: 0.20
+  rules: 0.20
+  graph: 0.15
