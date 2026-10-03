@@ -1909,3 +1909,53 @@ DECISION
 Everything expensive should happen **around** that path rather than **inside** it.
 
 **Predict continuously. Learn selectively. Interpret asynchronously.**
+
+## Run locally (Windows PowerShell)
+
+Open PowerShell in `P1`, then run:
+
+```powershell
+Copy-Item .env.example .env
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r backend\requirements.txt
+python -m uvicorn app.main:app --app-dir backend --reload
+```
+
+In a second PowerShell window, start the dashboard:
+
+```powershell
+Set-Location frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The API docs are at `http://127.0.0.1:8000/docs`.
+The first backend start trains and saves the initial model if no production model exists.
+
+## Exercise and evaluate the system
+
+With the backend running, use another terminal in `P1`:
+
+```powershell
+python scripts\simulate.py --events 1000
+python scripts\backtest.py --events 1000
+python scripts\benchmark.py --events 10000
+```
+
+The backtest output's `classification.accuracy` is the fraction of held-out chronological
+events where the predicted up/down class matched the simulator's later five-event return.
+Also inspect `precision`, `recall`, `f1`, `roc_auc`, and the confusion matrix; accuracy alone
+can hide a model that favors one class. This is a synthetic-data check, not evidence of
+real-market predictive accuracy. During the live simulation, `GET http://127.0.0.1:8000/metrics`
+also reports `accuracy`; wait until `ground_truth` is greater than zero because accuracy is
+only computed after delayed labels arrive. The benchmark reports measured throughput and
+p50/p95/p99 latency for this machine. Unit tests can be run from `P1` with:
+
+```powershell
+python -m pytest backend\tests -q
+```
+
+The Pathway dependency is optional at runtime: if its dataflow cannot start, the bounded
+in-memory inference path remains available and `/metrics` reports the Pathway error.

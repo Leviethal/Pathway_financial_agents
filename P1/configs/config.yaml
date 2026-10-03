@@ -1,0 +1,22 @@
+app:
+  environment: development
+  log_level: INFO
+models:
+  version: v1
+  path: models/production/model.joblib
+  update_threshold: 0.10
+  drift_threshold: 0.20
+  forced_update_interval: 3600
+streaming:
+  windows_seconds: [5, 30, 60, 300]
+  state_retention_seconds: 900
+risk:
+  confidence_threshold: 0.55
+  max_position: 10000
+  max_exposure: 50000
+  max_volatility: 0.08
+  max_drawdown: 0.20
+simulator:
+  seed: 42
+  assets: [AAPL, MSFT, NVDA, SPY]
+  interval_ms: 250
