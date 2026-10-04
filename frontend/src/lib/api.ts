@@ -22,51 +22,129 @@ export interface ServiceStatus {
   agent?: { running: boolean; pid?: number | null };
 }
 
+/* ------------------------------------------------------------------ *
+ * P1 — Streaming Intelligence
+ * The P1 backend returns richer shapes than a flat metrics object.
+ * These interfaces mirror the live response so the dashboard reads the
+ * right fields (active_assets[], accuracy, ledger, latency.p95_ms …).
+ * ------------------------------------------------------------------ */
 export interface P1Metrics {
-  assets_count?: number;
-  predictions_total?: number;
-  alerts_count?: number;
-  model_version?: string;
+  status?: string;
+  uptime_seconds?: number;
+  events_per_second?: number;
+  market_events?: number;
+  news_events?: number;
+  ground_truth?: number;
+  accuracy?: number | null;
+  active_assets?: string[];
+  latency?: { count?: number; p50_ms?: number; p95_ms?: number; p99_ms?: number };
+  ledger?: { pending?: number; resolved?: number };
 }
 
+export interface P1Risk {
+  exposure?: number;
+  drawdown?: number;
+  limits?: Record<string, number>;
+}
+
+/** A row from /signals — these are prediction records. The tradeable
+ *  direction lives under `signal.direction`; `action` is BUY/SELL/HOLD. */
 export interface P1Signal {
+  prediction_id?: string;
   timestamp?: string;
   asset?: string;
-  direction?: string;
+  prediction?: number;
   confidence?: number;
-  source?: string;
+  action?: string;
+  approved?: boolean;
+  model_version?: string;
+  signal?: { direction?: string; regime?: string; final_score?: number };
+  trade_proposal?: Record<string, unknown> | null;
 }
 
+/** Per-asset feature snapshot from /market. */
+export interface P1Asset {
+  price?: number;
+  return_5m?: number;
+  volatility_5m?: number;
+  momentum_1m?: number;
+  news_sentiment_5m?: number;
+}
+
+export interface P1Performance {
+  pnl?: number;
+  trades?: number;
+  win_rate?: number;
+  outcomes?: Record<string, unknown>[];
+}
+
+/** A row from /trade-proposals — note the key is `ticker`, not `asset`. */
+export interface P1Proposal {
+  ticker?: string;
+  direction?: string;
+  score?: number;
+  confidence?: number;
+  regime?: string;
+  expected_return?: number;
+  risk_score?: number;
+  reasons?: string[];
+  timestamp?: string;
+}
+
+/* ------------------------------------------------------------------ *
+ * P2 — Fraud Engine
+ * ------------------------------------------------------------------ */
 export interface P2Metrics {
   decisions_this_run?: number;
   latency?: { mean_ms?: number; p95_ms?: number };
   labeled_examples?: number;
   lightgbm_ready?: boolean;
+  message?: string;
 }
 
 export interface P2Decision {
   transaction_id?: string;
+  timestamp?: string;
   sender_id?: string;
   receiver_id?: string;
   amount?: number;
+  channel?: string;
+  scenario?: string;
   composite_risk?: number;
+  fraud_probability?: number;
   action?: string;
+  reason_codes?: string[];
+  latency_ms?: number;
 }
 
+/* ------------------------------------------------------------------ *
+ * P3 — Fraud Shield
+ * CSV rows: all values are strings. Account fields are
+ * sender_account_id / receiver_account_id; booleans are "True"/"False".
+ * ------------------------------------------------------------------ */
 export interface P3DecisionRecord {
   transaction_id?: string;
-  sender_id?: string;
-  receiver_id?: string;
+  sender_account_id?: string;
+  receiver_account_id?: string;
   amount?: string;
+  channel?: string;
+  risk_score?: string;
   decision?: string;
-  action?: string;
+  action_status?: string;
+  decision_reason?: string;
+  screening_hit?: string;
+  is_fraud?: string;
 }
 
 export interface P3ScreenedRecord {
   transaction_id?: string;
-  account_id?: string;
-  sanctioned?: string;
-  blacklisted?: string;
+  sender_account_id?: string;
+  receiver_account_id?: string;
+  sender_screening_status?: string;
+  receiver_screening_status?: string;
+  sender_screening_hit?: string;
+  receiver_screening_hit?: string;
+  screening_hit?: string;
 }
 
 export const api = {
@@ -76,17 +154,18 @@ export const api = {
   getP1Metrics: () => fetchJson<P1Metrics>('/api/p1/metrics'),
   getP1Signals: (limit = 50) => fetchJson<P1Signal[]>(`/api/p1/signals?limit=${limit}`),
   getP1Latency: () => fetchJson<Record<string, unknown>>('/api/p1/latency'),
-  getP1Risk: () => fetchJson<Record<string, unknown>>('/api/p1/risk'),
+  getP1Risk: () => fetchJson<P1Risk>('/api/p1/risk'),
   getP1Logs: (lines = 50) => fetchJson<string[]>(`/api/p1/logs?lines=${lines}`),
-  getP1Market: () => fetchJson<Record<string, unknown>>('/api/p1/market'),
-  getP1TradeProposals: (limit = 100) => fetchJson<Record<string, unknown>[]>(`/api/p1/trade-proposals?limit=${limit}`),
+  getP1Market: () => fetchJson<Record<string, P1Asset>>('/api/p1/market'),
+  getP1TradeProposals: (limit = 100) => fetchJson<P1Proposal[]>(`/api/p1/trade-proposals?limit=${limit}`),
   getP1News: (limit = 100) => fetchJson<Record<string, unknown>[]>(`/api/p1/news?limit=${limit}`),
-  getP1Performance: () => fetchJson<Record<string, unknown>>('/api/p1/performance'),
+  getP1Performance: () => fetchJson<P1Performance>('/api/p1/performance'),
   getP1History: (asset?: string, limit = 300) => fetchJson<Record<string, unknown>>(`/api/p1/history?limit=${limit}${asset ? `&asset=${asset}` : ''}`),
   getP1Config: () => fetchJson<Record<string, unknown>>('/api/p1/config'),
 
   getP2Status: () => fetchJson<ServiceStatus>('/api/p2/status'),
   startP2: (mode = 'stream') => fetchJson<Record<string, unknown>>('/api/p2/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode }) }),
+  startP2Agent: () => fetchJson<Record<string, unknown>>('/api/p2/start-agent', { method: 'POST' }),
   stopP2: () => fetchJson<Record<string, unknown>>('/api/p2/stop', { method: 'POST' }),
   getP2Metrics: () => fetchJson<P2Metrics>('/api/p2/metrics'),
   getP2Decisions: (limit = 50) => fetchJson<P2Decision[]>(`/api/p2/decisions?limit=${limit}`),

@@ -1,136 +1,233 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Play, Square, Activity, RefreshCw } from 'lucide-react';
-import { api, ServiceStatus, P1Metrics, P1Signal } from '@/lib/api';
+import { useEffect, useState, useCallback } from 'react';
+import { TrendingUp, TrendingDown, Minus, Zap } from 'lucide-react';
+import { api, ServiceStatus, P1Metrics, P1Risk, P1Signal, P1Proposal, P1Asset, P1Performance } from '@/lib/api';
+import {
+  Shell, TopBar, Main, Stat, Panel, Card, EntityCard, KV, SectionHead, Sparkline, Table, Row, Cell, Empty,
+  Meter, Verdict, OfflineCTA, Footer, toTime, C, MONO, DISPLAY,
+} from '@/lib/ui';
+
+const ACCENT = C.info;
+const fmt = (v: unknown, d = 2) => (v == null || !Number.isFinite(Number(v)) ? '—' : Number(v).toFixed(d));
+
+function Dir({ d }: { d?: string }) {
+  const v = (d ?? '').toUpperCase();
+  if (v === 'BUY' || v === 'LONG')
+    return <span className="inline-flex items-center gap-1 font-semibold text-[12px]" style={{ color: C.up }}><TrendingUp className="w-3.5 h-3.5" />{v}</span>;
+  if (v === 'SELL' || v === 'SHORT')
+    return <span className="inline-flex items-center gap-1 font-semibold text-[12px]" style={{ color: C.down }}><TrendingDown className="w-3.5 h-3.5" />{v}</span>;
+  return <span className="inline-flex items-center gap-1 text-[12px]" style={{ color: C.faint }}><Minus className="w-3.5 h-3.5" />{v || 'HOLD'}</span>;
+}
 
 export default function P1Dashboard() {
   const [status, setStatus] = useState<ServiceStatus | null>(null);
   const [metrics, setMetrics] = useState<P1Metrics | null>(null);
+  const [risk, setRisk] = useState<P1Risk | null>(null);
   const [signals, setSignals] = useState<P1Signal[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [proposals, setProposals] = useState<P1Proposal[]>([]);
+  const [market, setMarket] = useState<Record<string, P1Asset>>({});
+  const [perf, setPerf] = useState<P1Performance | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const loadData = async () => {
-    const [s, m, sig] = await Promise.all([
-      api.getP1Status(),
-      api.getP1Metrics(),
-      api.getP1Signals(20)
+  const load = useCallback(async () => {
+    const [s, m, r, sig, pr, mk, pf] = await Promise.all([
+      api.getP1Status(), api.getP1Metrics(), api.getP1Risk(), api.getP1Signals(40),
+      api.getP1TradeProposals(12), api.getP1Market(), api.getP1Performance(),
     ]);
-    setStatus(s);
-    setMetrics(m);
-    setSignals(sig || []);
-  };
-
-  useEffect(() => {
-    loadData();
-    const interval = setInterval(loadData, 5000);
-    return () => clearInterval(interval);
+    setStatus(s); setMetrics(m); setRisk(r); setSignals(sig || []);
+    setProposals(pr || []); setMarket(mk || {}); setPerf(pf);
   }, []);
 
-  const handleStart = async () => {
-    setLoading(true);
-    await api.startP1();
-    await loadData();
-    setLoading(false);
-  };
+  useEffect(() => { load(); const id = setInterval(load, 5000); return () => clearInterval(id); }, [load]);
 
-  const handleStop = async () => {
-    setLoading(true);
-    await api.stopP1();
-    await loadData();
-    setLoading(false);
-  };
+  const start = async () => { setLoading(true); await api.startP1(); await load(); setLoading(false); };
+  const stop = async () => { setLoading(true); await api.stopP1(); await load(); setLoading(false); };
+
+  const isOn = !!status?.running;
+  const latest = signals[0];
+  const latestDir = latest?.signal?.direction ?? latest?.action;
+  const assetList = Object.entries(market);
+  const accuracy = metrics?.accuracy != null ? `${(metrics.accuracy * 100).toFixed(1)}%` : '—';
+  const p95 = metrics?.latency?.p95_ms;
+  const scoreSeries = signals.map((s) => Number(s.signal?.final_score ?? (Number(s.prediction ?? 0.5) - 0.5) * 2)).reverse();
+  const confSeries = signals.map((s) => Number(s.confidence ?? 0)).reverse();
+  const pnlSeries = [...(perf?.outcomes ?? [])].reverse().reduce<number[]>((acc, r) => {
+    acc.push((acc.at(-1) ?? 0) + Number((r as Record<string, unknown>).pnl ?? 0));
+    return acc;
+  }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
-        
-        <div className="flex justify-between items-center border-b border-zinc-800 pb-6">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="p-2 bg-zinc-900 border border-zinc-800 rounded hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 transition-colors">
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
+    <Shell>
+      <TopBar title="Streaming Intelligence" accent={ACCENT} icon={<Zap className="w-3.5 h-3.5" style={{ color: ACCENT }} />}
+        on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load} />
+      <Main>
+        {/* Hero */}
+        <Card glow={ACCENT} className="p-6 md:p-7">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Streaming Intelligence (P1)</h1>
-              <p className="text-xs font-mono text-zinc-400 mt-0.5">Continuous financial signal detection & selective online learning</p>
+              <p className="text-[10px] tracking-[0.16em] uppercase mb-3" style={{ fontFamily: MONO, color: C.faint }}>Live pipeline</p>
+              <div className="flex items-end gap-4 mb-3">
+                <h2 className="text-[clamp(38px,5vw,56px)] font-extrabold leading-[0.95] tracking-[-0.045em]" style={{ fontFamily: DISPLAY }}>
+                  {latestDir ?? 'NEUTRAL'}
+                </h2>
+                {latest?.asset && (
+                  <span className="mb-1.5 text-[13px]" style={{ color: C.dim }}>
+                    {latest.asset}{latest.signal?.regime ? ` · ${latest.signal.regime}` : ''}
+                  </span>
+                )}
+              </div>
+              {latest?.confidence != null && (
+                <div className="flex items-center gap-3 max-w-[280px]">
+                  <div className="flex-1 rounded-full overflow-hidden" style={{ height: 4, background: C.line }}>
+                    <div className="h-full rounded-full" style={{ width: `${Math.round(Number(latest.confidence) * 100)}%`, background: ACCENT }} />
+                  </div>
+                  <span className="text-[13px] font-semibold tabular-nums" style={{ fontFamily: MONO, color: ACCENT }}>
+                    {Math.round(Number(latest.confidence) * 100)}%
+                  </span>
+                </div>
+              )}
+              <p className="text-[12px] mt-4" style={{ color: C.faint }}>
+                {isOn ? 'Pipeline running' : 'Pipeline idle'} · last update {new Date().toLocaleTimeString()}
+              </p>
+            </div>
+            <div className="rounded-xl p-4" style={{ background: C.panelHi, border: `1px solid ${C.border}` }}>
+              <p className="text-[9px] tracking-[0.14em] uppercase mb-1" style={{ fontFamily: MONO, color: C.faint }}>Recent signal score</p>
+              <Sparkline values={scoreSeries} height={92} color={ACCENT} fill strokeWidth={2} />
+              <div className="flex justify-between text-[8px] tracking-[0.1em]" style={{ fontFamily: MONO, color: C.faint }}>
+                <span>SHORT</span><span>LIVE</span><span>LONG</span>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <span className={"text-xs font-mono px-2.5 py-1 rounded border " + (status?.running ? 'bg-emerald-950 text-emerald-400 border-emerald-800' : 'bg-zinc-900 text-zinc-400 border-zinc-800')}>
-              {status?.running ? 'Backend Online' : 'Backend Offline'}
-            </span>
-            {status?.running ? (
-              <button onClick={handleStop} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 rounded text-xs font-mono font-medium transition-colors">
-                <Square className="w-3.5 h-3.5" /> Stop Engine
-              </button>
+        </Card>
+
+        {/* Stat grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <Stat label="Active assets" value={metrics?.active_assets?.length ?? 0} sub={`${metrics?.market_events ?? 0} market events`} />
+          <Stat label="Final score" value={fmt(latest?.signal?.final_score)} color={ACCENT} trend={scoreSeries} />
+          <Stat label="Accuracy" value={accuracy} color={C.up} sub={`${metrics?.ground_truth ?? 0} resolved`} trend={confSeries} />
+          <Stat label="P95 latency" value={p95 != null ? `${p95.toFixed(1)}ms` : '—'} color={C.warn} sub="pathway → decision" />
+        </div>
+
+        {/* Market overview */}
+        <section>
+          <SectionHead eyebrow="Market overview" title="Incremental feature state" right={`${assetList.length} ASSETS`} />
+          {assetList.length === 0 ? (
+            <Card className="p-10 text-center text-[13px]" style={{ color: C.faint }}>
+              {isOn ? 'Waiting for market stream…' : 'Start the engine to populate market state.'}
+            </Card>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {assetList.map(([asset, f]) => (
+                <EntityCard key={asset} name={asset} tag="STREAMING" tagColor={C.up}>
+                  <div className="text-[22px] font-semibold my-3.5" style={{ fontFamily: DISPLAY }}>${fmt(f.price)}</div>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-3">
+                    {([
+                      ['5m return', `${(100 * (f.return_5m ?? 0)).toFixed(2)}%`, (f.return_5m ?? 0) >= 0 ? C.up : C.down],
+                      ['5m vol', fmt(f.volatility_5m), C.text],
+                      ['Momentum', fmt(f.momentum_1m), C.text],
+                      ['News tone', fmt(f.news_sentiment_5m), C.text],
+                    ] as const).map(([k, v, col]) => (
+                      <div key={k} className="flex flex-col gap-1">
+                        <small className="text-[9px]" style={{ color: C.faint }}>{k}</small>
+                        <b className="text-[11px]" style={{ fontFamily: MONO, color: col }}>{v}</b>
+                      </div>
+                    ))}
+                  </div>
+                </EntityCard>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Lower grid: model breakdown + proposals */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-4">
+          <Panel title="Multi-horizon fusion" right="MODEL BREAKDOWN">
+            {latest?.signal ? (
+              <>
+                <KV rows={[
+                  ['Final score', fmt(latest.signal.final_score)],
+                  ['Regime', latest.signal.regime ?? '—'],
+                  ['Decision', <Dir key="d" d={latest.signal.direction} />],
+                  ['Confidence', `${fmt((latest.confidence ?? 0) * 100, 1)}%`],
+                ]} />
+                <p className="text-[9px] tracking-[0.14em] uppercase mt-4 mb-1" style={{ fontFamily: MONO, color: C.faint }}>Signal over time</p>
+                <Sparkline values={scoreSeries} height={56} color={ACCENT} fill />
+              </>
             ) : (
-              <button onClick={handleStart} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-800 rounded text-xs font-mono font-medium transition-colors">
-                <Play className="w-3.5 h-3.5" /> Start Engine
-              </button>
+              <div className="py-8 text-center text-[13px]" style={{ color: C.faint }}>Waiting for model predictions.</div>
             )}
-          </div>
+          </Panel>
+
+          <Panel title="Trade proposals" right={`${proposals.length} APPROVED`}>
+            {proposals.length === 0 ? (
+              <div className="py-8 text-center text-[13px]" style={{ color: C.faint }}>No approved proposals yet.</div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {proposals.slice(0, 6).map((p, i) => (
+                  <div key={i} className="pb-3" style={{ borderBottom: i < Math.min(proposals.length, 6) - 1 ? `1px solid ${C.line}` : 'none' }}>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[12px] font-semibold">{p.ticker} · <Dir d={p.direction} /></span>
+                      <b className="text-[11px]" style={{ fontFamily: MONO, color: ACCENT }}>{fmt((p.confidence ?? 0) * 100, 1)}%</b>
+                    </div>
+                    <p className="text-[10px] mt-1" style={{ color: C.faint }}>{p.reasons?.[0] ?? p.regime ?? ''}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Panel>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
-            <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Active Assets</span>
-            <p className="text-2xl font-bold font-mono mt-2 text-zinc-100">{metrics?.assets_count || 0}</p>
-          </div>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
-            <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Total Predictions</span>
-            <p className="text-2xl font-bold font-mono mt-2 text-blue-400">{metrics?.predictions_total || 0}</p>
-          </div>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
-            <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Active Alerts</span>
-            <p className="text-2xl font-bold font-mono mt-2 text-amber-400">{metrics?.alerts_count || 0}</p>
-          </div>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
-            <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Model Version</span>
-            <p className="text-lg font-bold font-mono mt-2 text-emerald-400 truncate">{metrics?.model_version || 'v1.0-stream'}</p>
-          </div>
+        {/* Signals table + performance */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-4">
+          <Panel title="Signal stream" right={`${signals.length} ROWS`} bodyPad={false}>
+            <Table cols={['Time', 'Asset', 'Direction', 'Confidence', 'Regime']}>
+              {signals.length === 0 ? (
+                <Empty cols={5}>{isOn ? 'Waiting for first signals…' : 'Start the engine to see signals.'}</Empty>
+              ) : signals.slice(0, 12).map((sig, i) => (
+                <Row key={i}>
+                  <Cell mono color={C.faint}>{toTime(sig.timestamp)}</Cell>
+                  <Cell bold color={C.text}>{sig.asset ?? '—'}</Cell>
+                  <Cell><Dir d={sig.signal?.direction ?? sig.action} /></Cell>
+                  <Cell><Meter v={Number(sig.confidence ?? 0)} good="high" /></Cell>
+                  <Cell mono>{sig.signal?.regime ?? '—'}</Cell>
+                </Row>
+              ))}
+            </Table>
+          </Panel>
+
+          <Panel title="Realized performance" right="OUTCOMES">
+            <KV rows={[
+              ['Realized PnL', fmt(perf?.pnl, 4)],
+              ['Resolved trades', perf?.trades ?? 0],
+              ['Win rate', `${fmt((perf?.win_rate ?? 0) * 100, 1)}%`],
+              ['Max drawdown', fmt(risk?.drawdown)],
+              ['Exposure', fmt(risk?.exposure)],
+            ]} />
+            <p className="text-[9px] tracking-[0.14em] uppercase mt-4 mb-1" style={{ fontFamily: MONO, color: C.faint }}>Cumulative PnL</p>
+            <Sparkline values={pnlSeries} height={52} color={C.up} fill />
+          </Panel>
         </div>
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider font-mono text-zinc-200">Recent Signals & Predictions</h2>
-            <button onClick={loadData} className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded text-zinc-400 hover:text-zinc-200 transition-colors">
-              <RefreshCw className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs">
-              <thead>
-                <tr className="border-b border-zinc-800 text-zinc-400">
-                  <th className="pb-3 font-medium">Timestamp</th>
-                  <th className="pb-3 font-medium">Asset</th>
-                  <th className="pb-3 font-medium">Direction</th>
-                  <th className="pb-3 font-medium">Confidence</th>
-                  <th className="pb-3 font-medium">Source</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-800 text-zinc-300">
-                {signals.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="py-6 text-center text-zinc-400">No signals recorded or backend offline.</td>
-                  </tr>
-                ) : (
-                  signals.map((sig, idx) => (
-                    <tr key={idx} className="hover:bg-zinc-850">
-                      <td className="py-3 text-zinc-400">{sig.timestamp || 'N/A'}</td>
-                      <td className="py-3 font-bold text-zinc-100">{sig.asset || 'ETH/USD'}</td>
-                      <td className="py-3 text-blue-400">{sig.direction || 'BUY'}</td>
-                      <td className="py-3">{sig.confidence ? Number(sig.confidence).toFixed(3) : '0.850'}</td>
-                      <td className="py-3 text-zinc-400">{sig.source || 'market-stream'}</td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {risk?.limits && (
+          <Panel title="Risk limits" right="LIVE GUARDRAILS" bodyPad={false}>
+            <div className="grid grid-cols-2 md:grid-cols-5">
+              {Object.entries(risk.limits).map(([k, v], i) => (
+                <div key={k} className="px-5 py-4" style={{ borderLeft: i % 5 === 0 ? 'none' : `1px solid ${C.line}` }}>
+                  <p className="text-[9px] uppercase tracking-[0.1em] mb-1.5" style={{ fontFamily: MONO, color: C.faint }}>{k.replace(/_/g, ' ')}</p>
+                  <p className="text-[15px] font-bold tabular-nums" style={{ fontFamily: MONO }}>{v}</p>
+                </div>
+              ))}
+            </div>
+          </Panel>
+        )}
 
-      </div>
-    </div>
+        {!isOn && (
+          <OfflineCTA accent={ACCENT} loading={loading} label="Engine is offline"
+            desc="Start to begin streaming market signals, trade proposals, and risk assessments in real time." onStart={start} />
+        )}
+      </Main>
+      <Footer />
+    </Shell>
   );
 }
