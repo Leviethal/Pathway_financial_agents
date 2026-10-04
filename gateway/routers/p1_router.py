@@ -39,6 +39,9 @@ async def status_p1(): return manager.get_status("p1")
 @router.get("/health")
 async def get_health(): return await proxy_request("GET", "/health")
 
+@router.get("/logs")
+async def get_p1_logs(lines: int = 50): return manager.get_logs("p1", lines)
+
 @router.websocket("/ws/live")
 async def websocket_proxy(websocket: WebSocket):
     await websocket.accept()

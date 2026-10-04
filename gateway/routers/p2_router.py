@@ -8,16 +8,19 @@ from gateway.config import settings, P2_DIR
 
 router = APIRouter(prefix="/api/p2", tags=["P2 Streaming Fraud Engine"])
 
+
 class P2StartRequest(BaseModel):
-    mode: str = "pathway"
+    mode: str = "stream"  # stream keeps running; pathway/batch are one-shot
+
 
 @router.post("/start")
 async def start_p2(req: P2StartRequest):
     if req.mode not in ["stream", "batch", "pathway"]:
-        raise HTTPException(status_code=400, detail="Invalid mode.")
+        raise HTTPException(status_code=400, detail="mode must be stream | batch | pathway")
     python_bin = settings.P2_PYTHON if Path(settings.P2_PYTHON).exists() else "python3"
     cmd = [python_bin, "app.py", "--mode", req.mode]
     return manager.start_service("p2_engine", cmd, cwd=P2_DIR)
+
 
 @router.post("/start-agent")
 async def start_p2_agent():
@@ -25,23 +28,34 @@ async def start_p2_agent():
     cmd = [python_bin, "case_agent.py"]
     return manager.start_service("p2_agent", cmd, cwd=P2_DIR)
 
+
 @router.post("/stop")
 async def stop_p2():
     return {"engine": manager.stop_service("p2_engine"), "agent": manager.stop_service("p2_agent")}
+
 
 @router.get("/status")
 async def status_p2():
     return {"engine": manager.get_status("p2_engine"), "agent": manager.get_status("p2_agent")}
 
+
+@router.get("/logs")
+async def get_p2_logs(lines: int = 50): return manager.get_logs("p2_engine", lines)
+
+
 def get_p2_jsonl(filename: str, limit: int = 50):
     filepath = P2_DIR / "state" / filename
     return read_tail_jsonl(filepath, limit) if filepath.exists() else []
 
+
 @router.get("/metrics")
 async def get_p2_metrics():
     metrics_file = P2_DIR / "state" / "metrics.json"
-    if not metrics_file.exists(): return {"message": "No metrics generated yet."}
-    with open(metrics_file, "r") as f: return json.load(f)
+    if not metrics_file.exists():
+        return {"message": "No metrics generated yet."}
+    with open(metrics_file, "r") as f:
+        return json.load(f)
+
 
 @router.get("/decisions")
 async def get_p2_decisions(limit: int = 50): return get_p2_jsonl("decisions.jsonl", limit)
