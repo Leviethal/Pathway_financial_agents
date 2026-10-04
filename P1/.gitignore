@@ -21,3 +21,5 @@ models/production/*
 models/candidates/*
 
 *.log
+
+**/metadata/*.json
