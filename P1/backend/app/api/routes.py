@@ -123,6 +123,52 @@ async def signals(request: Request, limit: int = 100):
     return list(service_for(request).predictions)[:max(0, min(limit, 1000))]
 
 
+@router.get("/market")
+async def market(request: Request):
+    service = service_for(request)
+    return {asset: service.features.snapshot(asset) for asset in service.features.active_assets()}
+
+
+@router.get("/trade-proposals")
+async def trade_proposals(request: Request, limit: int = 100):
+    return list(service_for(request).trade_proposals)[:max(0, min(limit, 1000))]
+
+
+@router.get("/news")
+async def news(request: Request, limit: int = 100):
+    knowledge = getattr(request.app.state, "knowledge", None)
+    return knowledge.recent(limit=max(0, min(limit, 1000))) if knowledge else []
+
+
+@router.get("/performance")
+async def performance(request: Request):
+    service = service_for(request)
+    return {"pnl": sum(float(row.get("pnl", 0)) for row in service.outcomes),
+            "trades": len(service.outcomes),
+            "win_rate": (sum(float(row.get("pnl", 0)) > 0 for row in service.outcomes) / len(service.outcomes)
+                         if service.outcomes else 0.0),
+            "outcomes": list(service.outcomes)[:100]}
+
+
+@router.get("/history")
+async def history(request: Request, asset: str | None = None, limit: int = 300):
+    service = service_for(request)
+    cap = max(0, min(limit, 1000))
+    prices = [row for row in service.price_history if asset is None or row["asset"] == asset.upper()]
+    scores = [row for row in service.signal_history if asset is None or row["asset"] == asset.upper()]
+    return {"prices": prices[:cap], "signals": scores[:cap]}
+
+
+@router.get("/config")
+async def config(request: Request):
+    settings = service_for(request).settings
+    return {"buy_threshold": settings.buy_threshold, "sell_threshold": settings.sell_threshold,
+            "exit_threshold": settings.exit_threshold, "decision_cooldown_events": settings.decision_cooldown_events,
+            "horizon_weights": {"short": settings.short_horizon_weight, "long": settings.long_horizon_weight},
+            "model_weight": settings.model_weight, "momentum_weight": settings.momentum_weight,
+            "sentiment_weight": settings.sentiment_weight, "simulated_data": settings.environment != "production"}
+
+
 @router.get("/features")
 async def features(request: Request):
     service = service_for(request)

@@ -6,8 +6,11 @@ for stream inspection and downstream analytics without doing disk I/O per event.
 """
 
 from datetime import datetime, timedelta
+from importlib import metadata
 from queue import Full, Queue
+import sys
 from threading import Event, Thread
+from threading import Lock
 from collections import deque
 from time import monotonic, perf_counter
 from uuid import uuid4
@@ -39,6 +42,43 @@ class PathwayMirror:
         self.latest: dict[str, dict] = {}
         self.submitted = 0
         self.output_updates = 0
+        self.market_input_updates = 0
+        self.news_input_updates = 0
+        self.module_file: str | None = None
+        self.version: str | None = None
+        self.schema_available = False
+        self._pending_lock = Lock()
+        self._pending_market: dict[str, tuple[object, object, Event, dict]] = {}
+        self._pending_news: dict[str, tuple[object, object, Event, dict]] = {}
+
+    def _dispatch(self, channel: str, event, processor, timeout: float = 5.0):
+        if self.error:
+            raise RuntimeError(f"Pathway is unavailable: {self.error}")
+        if not self.started:
+            raise RuntimeError("Pathway graph has not started")
+        done = Event()
+        result: dict = {}
+        pending = self._pending_market if channel == "market" else self._pending_news
+        with self._pending_lock:
+            pending[event.event_id] = (event, processor, done, result)
+        submitted = self.submit_market(event) if channel == "market" else self.submit_news(event)
+        if not submitted:
+            with self._pending_lock:
+                pending.pop(event.event_id, None)
+            raise RuntimeError(f"Pathway {channel} input queue is full")
+        if not done.wait(timeout):
+            with self._pending_lock:
+                pending.pop(event.event_id, None)
+            raise TimeoutError(f"Pathway did not process {channel} event {event.event_id} within {timeout}s")
+        if "error" in result:
+            raise RuntimeError(f"Pathway downstream processing failed: {result['error']}")
+        return result["value"]
+
+    def process_market(self, event, processor):
+        return self._dispatch("market", event, processor)
+
+    def process_news(self, event, processor):
+        return self._dispatch("news", event, processor)
 
     def submit_market(self, event) -> bool:
         try:
@@ -72,6 +112,19 @@ class PathwayMirror:
     def _run(self) -> None:
         try:
             import pathway as pw
+            graph_id = uuid4().hex[:10]
+            self.module_file = getattr(pw, "__file__", None)
+            try:
+                self.version = getattr(pw, "__version__", None) or metadata.version("pathway")
+            except metadata.PackageNotFoundError:
+                self.version = getattr(pw, "__version__", None)
+            self.schema_available = hasattr(pw, "Schema")
+            if not self.schema_available:
+                raise RuntimeError(
+                    f"Imported non-runtime Pathway module at {self.module_file!r} "
+                    f"(version {self.version!r}); Pathway Schema is missing. "
+                    "Run the backend in Linux/WSL with the real Pathway package."
+                )
 
             class MarketSchema(pw.Schema):
                 event_id: str
@@ -112,9 +165,9 @@ class PathwayMirror:
                         self.next(**row)
 
             market = pw.io.python.read(MarketSubject(), schema=MarketSchema,
-                                       autocommit_duration_ms=20, name="market-events", max_backlog_size=2000)
+                                       autocommit_duration_ms=20, name=f"market-events-{graph_id}", max_backlog_size=2000)
             news = pw.io.python.read(NewsSubject(), schema=NewsSchema,
-                                     autocommit_duration_ms=50, name="news-events", max_backlog_size=500)
+                                     autocommit_duration_ms=50, name=f"news-events-{graph_id}", max_backlog_size=500)
             market_features = build_market_windows(market)
             news_features = build_news_windows(news)
             combined = market_features.join(
@@ -134,11 +187,52 @@ class PathwayMirror:
                         mirror.latest[str(row.get("asset"))] = dict(row)
                         mirror.output_updates += 1
 
-            pw.io.python.write(combined, LatestObserver(), name="feature-state")
+            class MarketObserver(pw.io.python.ConnectorObserver):
+                def on_change(self, key, row, time, is_addition):
+                    if not is_addition:
+                        return
+                    event_id = str(row.get("event_id"))
+                    with mirror._pending_lock:
+                        pending = mirror._pending_market.pop(event_id, None)
+                    if pending is None:
+                        return
+                    source_event, processor, done, result = pending
+                    try:
+                        result["value"] = processor(source_event)
+                        mirror.market_input_updates += 1
+                    except Exception as exc:
+                        result["error"] = f"{type(exc).__name__}: {exc}"
+                    finally:
+                        done.set()
+
+            class NewsObserver(pw.io.python.ConnectorObserver):
+                def on_change(self, key, row, time, is_addition):
+                    if not is_addition:
+                        return
+                    event_id = str(row.get("event_id"))
+                    with mirror._pending_lock:
+                        pending = mirror._pending_news.pop(event_id, None)
+                    if pending is None:
+                        return
+                    source_event, processor, done, result = pending
+                    try:
+                        result["value"] = processor(source_event)
+                        mirror.news_input_updates += 1
+                    except Exception as exc:
+                        result["error"] = f"{type(exc).__name__}: {exc}"
+                    finally:
+                        done.set()
+
+            # Decisions are released only by these observers after Pathway's
+            # incremental input tables have accepted the corresponding rows.
+            pw.io.python.write(market.select(*pw.this), MarketObserver(), name=f"market-decision-input-{graph_id}")
+            pw.io.python.write(news.select(*pw.this), NewsObserver(), name=f"news-decision-input-{graph_id}")
+            pw.io.python.write(combined, LatestObserver(), name=f"feature-state-{graph_id}")
             self.started = True
             pw.run(monitoring_level=pw.MonitoringLevel.NONE)
         except Exception as exc:
             self.error = f"{type(exc).__name__}: {exc}"
+            self.started = False
 
     def stop(self, timeout: float = 2.0) -> None:
         self._stop.set()
@@ -238,6 +332,11 @@ class PipelineService:
         self.last_event_time = monotonic()
         self.dropped_pathway_events = 0
         self._recent_events = deque(maxlen=1000)
+        self._temporal_scores = {}
+        self._asset_decisions = {}
+        self.trade_proposals = deque(maxlen=1000)
+        self.price_history = deque(maxlen=1000)
+        self.signal_history = deque(maxlen=1000)
 
     def start(self) -> None:
         self.updater.start()
@@ -250,7 +349,12 @@ class PipelineService:
             self.pathway.stop()
 
     def process_market(self, event) -> dict:
+        if not self.pathway:
+            raise RuntimeError("Pathway is required for market decisions but no Pathway runtime is configured")
         start = perf_counter()
+        return self.pathway.process_market(event, lambda source_event: self._process_market_after_pathway(source_event, start))
+
+    def _process_market_after_pathway(self, event, start: float) -> dict:
         component_start = perf_counter()
         features = self.features.add_market(event)
         self.feature_latency.observe((perf_counter() - component_start) * 1000)
@@ -258,25 +362,72 @@ class PipelineService:
             return {"accepted": False, "duplicate": True, "event_id": event.event_id}
         features["asset"] = event.asset
         component_start = perf_counter()
-        probability, confidence, version = predict(features, self.runtime)
+        probability, model_confidence, version = predict(features, self.runtime)
+        baseline_probability = probability
+        model_score = (probability - 0.5) * 2.0
+        short_score = max(-1.0, min(1.0, features.get("return_5s", 0.0) * 20.0))
+        long_score = max(-1.0, min(1.0, features.get("return_1m", 0.0) * 10.0))
+        history = self._temporal_scores.setdefault(event.asset, deque(maxlen=8))
+        history.append(model_score)
+        temporal_score = sum(history) / len(history)
+        weights = (self.settings.model_weight + self.settings.short_horizon_weight
+                   + self.settings.long_horizon_weight + self.settings.momentum_weight
+                   + self.settings.sentiment_weight)
+        fused = (self.settings.model_weight * (0.7 * model_score + 0.3 * temporal_score)
+                 + self.settings.short_horizon_weight * short_score
+                 + self.settings.long_horizon_weight * long_score
+                 + self.settings.momentum_weight * max(-1.0, min(1.0, features.get("momentum_1m", 0.0) * 10))
+                 + self.settings.sentiment_weight * max(-1.0, min(1.0, features.get("news_sentiment_5m", 0.0)))) / max(weights, 1e-9)
+        agreement = 1.0 - min(1.0, abs(short_score - long_score) / 2.0)
+        confidence = max(0.0, min(1.0, (0.5 * model_confidence + 0.5 * (0.5 + abs(fused) / 2)) * agreement))
+        probability = max(0.0, min(1.0, (fused + 1.0) / 2.0))
         self.inference_latency.observe((perf_counter() - component_start) * 1000)
         component_start = perf_counter()
         risk = self.risk.evaluate(probability, confidence, features)
+        volatility = float(features.get("volatility_5m", 0.0) or 0.0)
+        regime = ("EXTREME_VOLATILITY" if volatility >= self.settings.extreme_volatility_limit else
+                  "HIGH_VOLATILITY" if volatility >= self.settings.high_volatility_limit else
+                  "LOW_VOLATILITY" if volatility < 0.002 else "NORMAL")
+        previous, age = self._asset_decisions.get(event.asset, ("NEUTRAL", 999999))
+        age += 1
+        direction = previous if (previous == "LONG" and fused >= self.settings.exit_threshold) or (previous == "SHORT" and fused <= -self.settings.exit_threshold) else "NEUTRAL"
+        if direction == "NEUTRAL" and age >= self.settings.decision_cooldown_events:
+            direction = "LONG" if fused >= self.settings.buy_threshold else "SHORT" if fused <= self.settings.sell_threshold else "NEUTRAL"
+        if regime == "EXTREME_VOLATILITY" or not risk.approved:
+            direction = "NEUTRAL"
+        self._asset_decisions[event.asset] = (direction, 0 if direction != previous else age)
         self.risk_latency.observe((perf_counter() - component_start) * 1000)
         hypothesis = generate_hypothesis(event.asset, probability, confidence, features, risk.to_dict())
         result = PredictionResult(
             prediction_id=str(uuid4()), timestamp=event.timestamp, asset=event.asset,
             prediction=probability, confidence=confidence, model_version=version,
-            feature_state_id=features["feature_state_id"], action=risk.action,
-            approved=risk.approved, position_size=risk.position_size,
+            feature_state_id=features["feature_state_id"], action=("BUY" if direction == "LONG" else "SELL" if direction == "SHORT" else "HOLD"),
+            approved=bool(direction != "NEUTRAL" and risk.approved), position_size=(risk.position_size if direction != "NEUTRAL" else 0.0),
             risk_reasons=list(risk.reasons), hypothesis=hypothesis,
         )
         ledger_row = result.model_dump(mode="json")
+        # Delayed-label calibration retains the raw baseline model probability;
+        # the displayed prediction remains the fused strategy score.
+        ledger_row["prediction"] = baseline_probability
         ledger_row["features"] = {key: float(value) for key, value in features.items()
                                   if isinstance(value, (int, float))}
         ledger_row["features"]["asset"] = event.asset
         self.ledger.add(ledger_row)
         self.predictions.appendleft(result.to_dict())
+        breakdown = {"xgboost": model_score, "temporal": temporal_score, "short_horizon": short_score,
+                     "long_horizon": long_score, "agreement": agreement, "disagreement": 1.0-agreement,
+                     "final_score": fused, "direction": direction, "regime": regime}
+        self.price_history.appendleft({"timestamp": event.timestamp.isoformat(), "asset": event.asset, "price": float(event.price)})
+        self.signal_history.appendleft({"timestamp": event.timestamp.isoformat(), "asset": event.asset, "score": fused})
+        proposal = None
+        if result.approved:
+            proposal = {"ticker": event.asset, "direction": direction, "score": fused, "confidence": confidence,
+                        "regime": regime, "expected_return": fused * max(volatility, 0.001),
+                        "risk_score": min(1.0, volatility / max(self.settings.extreme_volatility_limit, 1e-9)),
+                        "reasons": ["horizons agree" if agreement >= 0.7 else "horizon disagreement lowers confidence"],
+                        "timestamp": event.timestamp.isoformat()}
+            self.trade_proposals.appendleft(proposal)
+        self.predictions[0].update(signal=breakdown, trade_proposal=proposal)
         if not risk.approved or probability > 0.75 or probability < 0.25:
             self.alerts.appendleft({"prediction_id": result.prediction_id, "asset": event.asset,
                                     "action": risk.action, "approved": risk.approved,
@@ -288,16 +439,17 @@ class PipelineService:
         self._recent_events.append(now)
         elapsed_ms = (perf_counter() - start) * 1000
         self.latency.observe(elapsed_ms)
-        if self.pathway and not self.pathway.submit_market(event):
-            self.dropped_pathway_events += 1
-        return {**result.to_dict(), "features": features,
+        return {**result.to_dict(), "signal": breakdown, "trade_proposal": proposal, "features": features,
                 "risk": risk.to_dict(), "latency_ms": elapsed_ms}
 
     def process_news(self, event) -> dict:
+        if not self.pathway:
+            raise RuntimeError("Pathway is required for news decisions but no Pathway runtime is configured")
+        return self.pathway.process_news(event, self._process_news_after_pathway)
+
+    def _process_news_after_pathway(self, event) -> dict:
         self.features.add_news(event)
         self.news_event_count += 1
-        if self.pathway and not self.pathway.submit_news(event):
-            self.dropped_pathway_events += 1
         return {"event_id": event.event_id, "asset": event.asset,
                 "news_sentiment_5m": self.features.snapshot(event.asset).get("news_sentiment_5m", 0),
                 "news_count_5m": self.features.snapshot(event.asset).get("news_count_5m", 0)}
@@ -351,10 +503,16 @@ class PipelineService:
                 "incorrect_predictions": self.ground_truth_count - self.correct_predictions,
                 "skipped_updates": self.skipped_updates},
             "model": {"version": self.runtime.version, "metrics": self.runtime.metrics},
-            "pathway": {"running": bool(self.pathway and self.pathway.started),
+            "pathway": {"running": bool(self.pathway and self.pathway.started and not self.pathway.error),
                         "error": self.pathway.error if self.pathway else None,
                         "submitted": self.pathway.submitted if self.pathway else 0,
                         "output_updates": self.pathway.output_updates if self.pathway else 0,
+                        "market_input_updates": self.pathway.market_input_updates if self.pathway else 0,
+                        "news_input_updates": self.pathway.news_input_updates if self.pathway else 0,
+                        "python_executable": sys.executable,
+                        "module_file": self.pathway.module_file if self.pathway else None,
+                        "version": self.pathway.version if self.pathway else None,
+                        "schema_available": self.pathway.schema_available if self.pathway else False,
                         "dropped_events": self.dropped_pathway_events},
             "risk": {"exposure": self.risk.exposure, "drawdown": self.risk.drawdown},
         }

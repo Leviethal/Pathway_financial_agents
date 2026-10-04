@@ -25,6 +25,17 @@ class Settings(BaseSettings):
     max_exposure: float = 50000.0
     max_volatility: float = 0.08
     max_drawdown: float = 0.20
+    buy_threshold: float = 0.18
+    sell_threshold: float = -0.18
+    exit_threshold: float = 0.08
+    decision_cooldown_events: int = 3
+    short_horizon_weight: float = 0.25
+    long_horizon_weight: float = 0.25
+    model_weight: float = 0.35
+    momentum_weight: float = 0.10
+    sentiment_weight: float = 0.05
+    high_volatility_limit: float = 0.04
+    extreme_volatility_limit: float = 0.08
     simulator_seed: int = 42
     simulator_assets: str = "AAPL,MSFT,NVDA,SPY"
     simulator_interval_ms: int = 250
