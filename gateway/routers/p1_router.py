@@ -76,6 +76,22 @@ async def get_latency(): return await proxy_request("GET", "/latency")
 async def get_model_info(): return await proxy_request("GET", "/model")
 @router.get("/signals")
 async def get_signals(limit: int = 100): return await proxy_request("GET", "/signals", params={"limit": limit})
+@router.get("/market")
+async def get_market(): return await proxy_request("GET", "/market")
+@router.get("/trade-proposals")
+async def get_trade_proposals(limit: int = 100): return await proxy_request("GET", "/trade-proposals", params={"limit": limit})
+@router.get("/news")
+async def get_news(limit: int = 100): return await proxy_request("GET", "/news", params={"limit": limit})
+@router.get("/performance")
+async def get_performance(): return await proxy_request("GET", "/performance")
+@router.get("/history")
+async def get_history(asset: str = None, limit: int = 300): 
+    params = {"limit": limit}
+    if asset:
+        params["asset"] = asset
+    return await proxy_request("GET", "/history", params=params)
+@router.get("/config")
+async def get_config(): return await proxy_request("GET", "/config")
 @router.get("/features")
 async def get_features(): return await proxy_request("GET", "/features")
 @router.get("/predictions")
