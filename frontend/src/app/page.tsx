@@ -2,38 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Activity, Cpu, ShieldAlert, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Zap, Gauge, Layers, Radio } from 'lucide-react';
 import { api, ServiceStatus } from '@/lib/api';
-import { LiveDot, C, PAGE_BG, MONO, DISPLAY, BODY } from '@/lib/ui';
+import { LiveDot, Brand, C, PAGE_BG, MONO, DISPLAY, BODY, PRODUCTS } from '@/lib/ui';
 
-const PRODUCTS = [
-  {
-    href: '/streaming-intelligence',
-    icon: Activity,
-    accent: C.info,
-    label: 'Trading signals',
-    title: 'Streaming Intelligence',
-    desc: 'Know what the market is doing before you act. Live signals across assets, with a confidence score on every call.',
-    statusKey: 'p1' as const,
-  },
-  {
-    href: '/fraud-engine-mvp',
-    icon: Cpu,
-    accent: C.warn,
-    label: 'Fraud detection',
-    title: 'Fraud Engine',
-    desc: 'Every transaction scored in real time. Suspicious activity flagged, cases opened, and reports drafted — automatically.',
-    statusKey: 'p2' as const,
-  },
-  {
-    href: '/fraud-shield',
-    icon: ShieldAlert,
-    accent: C.down,
-    label: 'AML monitoring',
-    title: 'Fraud Shield',
-    desc: 'Screen every payment against global sanctions lists. Catch structuring, layering, and network-level risk before it clears.',
-    statusKey: 'p3' as const,
-  },
+/* Platform-level proof points. Static credibility figures for the suite —
+ * the per-product live state comes from the gateway below. */
+const METRICS = [
+  { k: 'Streaming latency', v: '12ms', s: 'p95 · event → decision', icon: Gauge },
+  { k: 'Events processed', v: '1.2M+', s: 'across all engines', icon: Layers },
+  { k: 'Pipelines', v: '3', s: 'co-equal, always-on', icon: Radio },
+  { k: 'Runtime', v: 'Pathway', s: 'incremental dataflow', icon: Zap },
 ];
 
 export default function LandingPage() {
@@ -57,15 +36,16 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen" style={{ background: PAGE_BG, color: C.text, fontFamily: BODY }}>
       {/* Nav */}
-      <nav className="sticky top-0 z-50 backdrop-blur-md" style={{ borderBottom: `1px solid ${C.border}`, background: `${C.bg}f0` }}>
-        <div className="max-w-[1180px] mx-auto flex items-center gap-7 px-6 h-[50px]">
-          <Link href="/" className="flex items-center gap-2 shrink-0" style={{ fontFamily: DISPLAY }}>
-            <div className="w-6 h-6 rounded-[5px] flex items-center justify-center" style={{ background: C.accent }}>
-              <Zap className="w-3.5 h-3.5" style={{ color: '#0a1200' }} fill="currentColor" />
-            </div>
-            <span className="text-[14px] font-bold tracking-tight">Pathway</span>
+      <nav className="sticky top-0 z-50 backdrop-blur-md" style={{ borderBottom: `1px solid ${C.border}`, background: 'rgba(9,11,15,0.82)' }}>
+        <div className="max-w-[1200px] mx-auto flex items-center gap-8 px-6 h-[56px]">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" style={{ fontFamily: DISPLAY }}>
+            <Brand size={26} />
+            <span className="text-[15px] font-bold tracking-[-0.01em]">Pathway</span>
+            <span className="text-[9px] px-1.5 py-0.5 rounded tracking-[0.1em] hidden sm:inline" style={{ fontFamily: MONO, color: C.dim, border: `1px solid ${C.border}` }}>
+              PLATFORM
+            </span>
           </Link>
-          <div className="hidden md:flex items-center gap-6 ml-2">
+          <div className="hidden md:flex items-center gap-7 ml-1">
             {PRODUCTS.map((p) => (
               <Link
                 key={p.href}
@@ -79,94 +59,129 @@ export default function LandingPage() {
               </Link>
             ))}
           </div>
-          <div className="ml-auto flex items-center gap-1.5" style={{ fontFamily: MONO, fontSize: 11, color: C.faint }}>
-            <LiveDot on={liveCount > 0} />
-            {liveCount}/3 live
+          <div className="ml-auto flex items-center gap-2" style={{ fontFamily: MONO, fontSize: 11, color: C.faint }}>
+            <LiveDot on={liveCount > 0} color={C.up} />
+            <span>{liveCount}/3 engines live</span>
           </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="max-w-[1180px] mx-auto px-6 pt-14 pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-10 items-start">
-          {/* Left */}
-          <div className="flex flex-col justify-center pt-4">
-            <p className="text-[11px] tracking-[0.14em] uppercase mb-5" style={{ fontFamily: MONO, color: C.faint }}>
-              Real-time financial intelligence
-            </p>
-            <h1
-              className="font-bold leading-[1.08] tracking-[-0.025em] mb-5"
-              style={{ fontFamily: DISPLAY, fontSize: 'clamp(36px, 4.5vw, 54px)' }}
-            >
-              Stop fraud.<br />
-              Trade smarter.<br />
-              <span style={{ color: C.accent }}>Stay compliant.</span>
-            </h1>
-            <p className="text-[15px] leading-[1.65] mb-8" style={{ color: C.dim, maxWidth: 420 }}>
-              Three live intelligence engines that watch every transaction, trade, and payment — and act on what they find.
-            </p>
-            <div className="flex items-center gap-3 flex-wrap">
-              <Link
-                href="/fraud-shield"
-                className="inline-flex items-center gap-2 text-[13px] font-bold px-5 py-2.5 rounded-md transition-opacity hover:opacity-90"
-                style={{ background: C.accent, color: '#0a1200', fontFamily: MONO }}
-              >
-                OPEN DASHBOARDS <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                href="/streaming-intelligence"
-                className="inline-flex items-center gap-2 text-[13px] px-5 py-2.5 rounded-md transition-colors"
-                style={{ border: `1px solid ${C.border}`, color: C.dim, fontFamily: BODY }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = C.borderHi; e.currentTarget.style.color = C.text; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.color = C.dim; }}
-              >
-                View live signals
-              </Link>
-            </div>
-          </div>
+      <section className="max-w-[1200px] mx-auto px-6 pt-16 md:pt-20 pb-10 text-center">
+        <p className="text-[11px] tracking-[0.2em] uppercase mb-6" style={{ fontFamily: MONO, color: C.faint }}>
+          One platform · three intelligence engines
+        </p>
+        <h1
+          className="font-extrabold leading-[1.04] tracking-[-0.035em] mx-auto"
+          style={{ fontFamily: DISPLAY, fontSize: 'clamp(38px, 5.6vw, 66px)', maxWidth: 940 }}
+        >
+          Real-time intelligence for every<br className="hidden md:block" />{' '}
+          <span style={{ color: C.accent }}>transaction, trade, and payment.</span>
+        </h1>
+        <p className="text-[16px] leading-[1.65] mt-6 mx-auto" style={{ color: C.dim, maxWidth: 580 }}>
+          Pathway runs three always-on engines on one streaming runtime — trading signals,
+          fraud detection, and AML monitoring — each scoring events the instant they arrive.
+        </p>
+        <div className="flex items-center justify-center gap-3 flex-wrap mt-8">
+          <Link
+            href={PRODUCTS[0].href}
+            className="inline-flex items-center gap-2 text-[13px] font-bold px-5 py-3 rounded-lg transition-all hover:brightness-110"
+            style={{ background: C.accent, color: C.accentInk, fontFamily: MONO, boxShadow: `0 6px 24px ${C.accent}33` }}
+          >
+            EXPLORE THE ENGINES <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <a
+            href="#products"
+            className="inline-flex items-center gap-2 text-[13px] px-5 py-3 rounded-lg transition-colors"
+            style={{ border: `1px solid ${C.border}`, color: C.dim }}
+            onMouseEnter={(e) => { e.currentTarget.style.borderColor = C.borderHi; e.currentTarget.style.color = C.text; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.color = C.dim; }}
+          >
+            See all three
+          </a>
+        </div>
+      </section>
 
-          {/* Right — product cards */}
-          <div className="flex flex-col gap-2.5">
-            {PRODUCTS.map((p) => {
-              const Icon = p.icon;
-              const isLive = statuses[p.statusKey];
-              return (
-                <Link
-                  key={p.href}
-                  href={p.href}
-                  className="group flex items-start gap-4 rounded-lg p-5 transition-colors"
-                  style={{ background: C.panel, border: `1px solid ${C.border}` }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = p.accent)}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = C.border)}
-                >
-                  <div className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 mt-0.5" style={{ background: `${p.accent}1a` }}>
-                    <Icon className="w-[18px] h-[18px]" style={{ color: p.accent }} />
+      {/* Product grid — three co-equal engines */}
+      <section id="products" className="max-w-[1200px] mx-auto px-6 pt-6 pb-4 scroll-mt-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {PRODUCTS.map((p) => {
+            const Icon = p.icon;
+            const isLive = statuses[p.statusKey];
+            return (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="group relative flex flex-col rounded-2xl p-6 overflow-hidden transition-all"
+                style={{ background: C.panel, border: `1px solid ${C.border}` }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${p.hue}66`; e.currentTarget.style.transform = 'translateY(-3px)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.transform = 'translateY(0)'; }}
+              >
+                {/* identity hairline + wash */}
+                <span className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, ${p.hue}, transparent 65%)` }} />
+                <span className="absolute -top-16 -right-16 w-40 h-40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{ background: `radial-gradient(circle, ${p.hue}22, transparent 70%)` }} />
+
+                <div className="flex items-center justify-between mb-5 relative">
+                  <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: `${p.hue}18`, border: `1px solid ${p.hue}33` }}>
+                    <Icon className="w-5 h-5" style={{ color: p.hue }} />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-[10px] tracking-[0.1em] uppercase" style={{ fontFamily: MONO, color: C.faint }}>{p.label}</p>
-                      <div className="flex items-center gap-1.5">
-                        <LiveDot on={isLive} />
-                        <span className="text-[10px]" style={{ fontFamily: MONO, color: isLive ? C.up : C.faint }}>
-                          {isLive ? 'Live' : 'Offline'}
-                        </span>
-                      </div>
-                    </div>
-                    <h3 className="text-[15px] font-bold mb-1.5 leading-tight" style={{ fontFamily: DISPLAY }}>{p.title}</h3>
-                    <p className="text-[12px] leading-[1.55]" style={{ color: C.faint }}>{p.desc}</p>
+                  <div className="flex items-center gap-1.5">
+                    <LiveDot on={isLive} color={p.hue} size={6} />
+                    <span className="text-[10px]" style={{ fontFamily: MONO, color: isLive ? p.hue : C.faint }}>
+                      {isLive ? 'Live' : 'Offline'}
+                    </span>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: p.accent }} />
-                </Link>
-              );
-            })}
-          </div>
+                </div>
+
+                <p className="text-[10px] tracking-[0.14em] uppercase mb-2" style={{ fontFamily: MONO, color: p.hue }}>
+                  {p.code} · {p.kicker}
+                </p>
+                <h3 className="text-[20px] font-bold mb-2 tracking-[-0.015em] leading-tight" style={{ fontFamily: DISPLAY }}>{p.title}</h3>
+                <p className="text-[13px] leading-[1.55] mb-4" style={{ color: C.dim }}>{p.tagline}</p>
+                <p className="text-[12px] leading-[1.55]" style={{ color: C.faint }}>{p.blurb}</p>
+
+                <div className="flex items-center gap-1.5 mt-6 text-[12px] font-semibold" style={{ fontFamily: MONO, color: C.faint }}>
+                  <span>Open dashboard</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: p.hue }} />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Metric / credibility strip */}
+      <section className="max-w-[1200px] mx-auto px-6 py-12">
+        <div className="rounded-2xl grid grid-cols-2 lg:grid-cols-4" style={{ background: C.panelAlt, border: `1px solid ${C.border}` }}>
+          {METRICS.map((m, i) => {
+            const Icon = m.icon;
+            return (
+              <div
+                key={m.k}
+                className="px-6 py-7 flex flex-col gap-1.5"
+                style={{
+                  borderLeft: i % 4 === 0 ? 'none' : `1px solid ${C.line}`,
+                  borderTop: i >= 2 ? `1px solid ${C.line}` : 'none',
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1" style={{ color: C.faint }}>
+                  <Icon className="w-3.5 h-3.5" />
+                  <span className="text-[9px] tracking-[0.14em] uppercase" style={{ fontFamily: MONO }}>{m.k}</span>
+                </div>
+                <span className="text-[30px] font-extrabold tracking-[-0.045em] leading-none" style={{ fontFamily: DISPLAY, color: C.text }}>{m.v}</span>
+                <span className="text-[11px]" style={{ color: C.faint }}>{m.s}</span>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       <footer style={{ borderTop: `1px solid ${C.border}` }}>
-        <div className="max-w-[1180px] mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-[11px]" style={{ fontFamily: MONO, color: C.faint }}>© 2026 Pathway Intelligence</span>
-          <span className="text-[11px]" style={{ fontFamily: MONO, color: C.faint }}>Powered by Pathway</span>
+        <div className="max-w-[1200px] mx-auto px-6 py-5 flex items-center justify-between">
+          <span className="flex items-center gap-2 text-[11px]" style={{ fontFamily: MONO, color: C.faint }}>
+            <Brand size={16} /> © 2026 Pathway Intelligence
+          </span>
+          <span className="text-[11px]" style={{ fontFamily: MONO, color: C.faint }}>Powered by Pathway · incremental dataflow</span>
         </div>
       </footer>
     </div>

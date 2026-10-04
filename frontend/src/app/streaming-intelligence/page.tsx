@@ -1,14 +1,18 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
-import { TrendingUp, TrendingDown, Minus, Zap } from 'lucide-react';
+import { useEffect, useState, useCallback, useRef } from 'react';
+import { TrendingUp, TrendingDown, Minus, Zap, Waves } from 'lucide-react';
 import { api, ServiceStatus, P1Metrics, P1Risk, P1Signal, P1Proposal, P1Asset, P1Performance } from '@/lib/api';
+import { useLiveStream, useClock, LiveMessage } from '@/lib/useLiveStream';
 import {
   Shell, TopBar, Main, Stat, Panel, Card, EntityCard, KV, SectionHead, Sparkline, Table, Row, Cell, Empty,
-  Meter, Verdict, OfflineCTA, Footer, toTime, C, MONO, DISPLAY,
+  Meter, OfflineCTA, Footer, HeroVerdict, LiveBadge, toTime, C, MONO, DISPLAY, PRODUCTS,
 } from '@/lib/ui';
 
-const ACCENT = C.info;
+const MAX_SIGNALS = 60;
+
+const P = PRODUCTS[0];
+const ACCENT = P.hue;
 const fmt = (v: unknown, d = 2) => (v == null || !Number.isFinite(Number(v)) ? '—' : Number(v).toFixed(d));
 
 function Dir({ d }: { d?: string }) {
@@ -29,22 +33,67 @@ export default function P1Dashboard() {
   const [market, setMarket] = useState<Record<string, P1Asset>>({});
   const [perf, setPerf] = useState<P1Performance | null>(null);
   const [loading, setLoading] = useState(false);
+  const [simLoading, setSimLoading] = useState(false);
+  // true while the WS is pushing; polling defers to the stream for signals.
+  const streamingRef = useRef(false);
 
   const load = useCallback(async () => {
-    const [s, m, r, sig, pr, mk, pf] = await Promise.all([
-      api.getP1Status(), api.getP1Metrics(), api.getP1Risk(), api.getP1Signals(40),
+    // Status is always safe; the other routes are proxied to the P1 subprocess
+    // and 503 when it's offline, so only hit them once the engine is running.
+    const s = await api.getP1Status();
+    setStatus(s);
+    if (!s?.running) return;
+    const [m, r, sig, pr, mk, pf] = await Promise.all([
+      api.getP1Metrics(), api.getP1Risk(), api.getP1Signals(40),
       api.getP1TradeProposals(12), api.getP1Market(), api.getP1Performance(),
     ]);
-    setStatus(s); setMetrics(m); setRisk(r); setSignals(sig || []);
+    setMetrics(m); setRisk(r);
+    // Only seed the stream from polling when WS isn't driving it, so live
+    // pushes aren't clobbered by a slower snapshot.
+    if (!streamingRef.current) setSignals(sig || []);
     setProposals(pr || []); setMarket(mk || {}); setPerf(pf);
   }, []);
 
-  useEffect(() => { load(); const id = setInterval(load, 5000); return () => clearInterval(id); }, [load]);
+  const running = !!status?.running;
+
+  // Aggregate panels (metrics, market, risk, performance) aren't in the WS
+  // stream, so keep a slow poll alive; the high-frequency signal stream below
+  // is driven by WebSocket push when connected.
+  useEffect(() => {
+    load();
+    const id = setInterval(load, running ? 8000 : 5000);
+    return () => clearInterval(id);
+  }, [load, running]);
+
+  // --- Live signal stream over WebSocket (push) ---
+  const onLive = useCallback((msg: LiveMessage) => {
+    if (msg.type === 'prediction') {
+      const sig = msg.data as P1Signal;
+      setSignals((prev) => [sig, ...prev].slice(0, MAX_SIGNALS));
+    } else if (msg.type === 'outcome') {
+      // a resolved trade changes realized PnL / win-rate — refresh aggregates
+      api.getP1Performance().then((pf) => pf && setPerf(pf));
+      api.getP1TradeProposals(12).then((pr) => setProposals(pr || []));
+    }
+  }, []);
+  const { connected: streaming } = useLiveStream('/api/p1/ws/live', 'ws', running, onLive);
+  streamingRef.current = streaming;
 
   const start = async () => { setLoading(true); await api.startP1(); await load(); setLoading(false); };
   const stop = async () => { setLoading(true); await api.stopP1(); await load(); setLoading(false); };
+  /** P1 emits nothing until events arrive. Ensure the engine is up, then
+   *  feed it a *realtime* market/news stream (events paced over ~2.5 min) so
+   *  the dashboard updates live rather than jumping to a static final state. */
+  const simulate = async () => {
+    setSimLoading(true);
+    if (!status?.running) { await api.startP1(); await new Promise((r) => setTimeout(r, 2500)); }
+    await api.simulateP1(600, true);
+    await load();
+    setSimLoading(false);
+  };
 
   const isOn = !!status?.running;
+  const clock = useClock();
   const latest = signals[0];
   const latestDir = latest?.signal?.direction ?? latest?.action;
   const assetList = Object.entries(market);
@@ -59,24 +108,30 @@ export default function P1Dashboard() {
 
   return (
     <Shell>
-      <TopBar title="Streaming Intelligence" accent={ACCENT} icon={<Zap className="w-3.5 h-3.5" style={{ color: ACCENT }} />}
-        on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load} />
+      <TopBar title={P.title} code={P.code} accent={ACCENT} icon={<Zap className="w-4 h-4" style={{ color: ACCENT }} />}
+        on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load}
+        extra={isOn ? (
+          <>
+            <LiveBadge streaming={streaming} accent={ACCENT} />
+            <button onClick={simulate} disabled={simLoading}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors disabled:opacity-50"
+              style={{ fontFamily: MONO, color: ACCENT, background: `${ACCENT}1a`, border: `1px solid ${ACCENT}3a` }}>
+              <Waves className="w-3 h-3" /> {simLoading ? 'FEEDING…' : 'RUN SIMULATOR'}
+            </button>
+          </>
+        ) : null} />
       <Main>
         {/* Hero */}
-        <Card glow={ACCENT} className="p-6 md:p-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
-            <div>
-              <p className="text-[10px] tracking-[0.16em] uppercase mb-3" style={{ fontFamily: MONO, color: C.faint }}>Live pipeline</p>
-              <div className="flex items-end gap-4 mb-3">
-                <h2 className="text-[clamp(38px,5vw,56px)] font-extrabold leading-[0.95] tracking-[-0.045em]" style={{ fontFamily: DISPLAY }}>
-                  {latestDir ?? 'NEUTRAL'}
-                </h2>
-                {latest?.asset && (
-                  <span className="mb-1.5 text-[13px]" style={{ color: C.dim }}>
-                    {latest.asset}{latest.signal?.regime ? ` · ${latest.signal.regime}` : ''}
-                  </span>
-                )}
-              </div>
+        <HeroVerdict
+          accent={ACCENT}
+          kicker="Live signal pipeline"
+          verdict={latestDir ?? 'NEUTRAL'}
+          meta={latest?.asset ? `${latest.asset}${latest.signal?.regime ? ` · ${latest.signal.regime}` : ''}` : undefined}
+          series={scoreSeries}
+          seriesLabel="Recent signal score"
+          scale={['SHORT', 'LIVE', 'LONG']}
+          note={
+            <>
               {latest?.confidence != null && (
                 <div className="flex items-center gap-3 max-w-[280px]">
                   <div className="flex-1 rounded-full overflow-hidden" style={{ height: 4, background: C.line }}>
@@ -88,18 +143,11 @@ export default function P1Dashboard() {
                 </div>
               )}
               <p className="text-[12px] mt-4" style={{ color: C.faint }}>
-                {isOn ? 'Pipeline running' : 'Pipeline idle'} · last update {new Date().toLocaleTimeString()}
+                {isOn ? 'Pipeline running' : 'Pipeline idle'}{clock && ` · last update ${clock}`}
               </p>
-            </div>
-            <div className="rounded-xl p-4" style={{ background: C.panelHi, border: `1px solid ${C.border}` }}>
-              <p className="text-[9px] tracking-[0.14em] uppercase mb-1" style={{ fontFamily: MONO, color: C.faint }}>Recent signal score</p>
-              <Sparkline values={scoreSeries} height={92} color={ACCENT} fill strokeWidth={2} />
-              <div className="flex justify-between text-[8px] tracking-[0.1em]" style={{ fontFamily: MONO, color: C.faint }}>
-                <span>SHORT</span><span>LIVE</span><span>LONG</span>
-              </div>
-            </div>
-          </div>
-        </Card>
+            </>
+          }
+        />
 
         {/* Stat grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -111,10 +159,19 @@ export default function P1Dashboard() {
 
         {/* Market overview */}
         <section>
-          <SectionHead eyebrow="Market overview" title="Incremental feature state" right={`${assetList.length} ASSETS`} />
+          <SectionHead eyebrow="Market overview" title="Incremental feature state" right={`${assetList.length} ASSETS`} accent={ACCENT} />
           {assetList.length === 0 ? (
-            <Card className="p-10 text-center text-[13px]" style={{ color: C.faint }}>
-              {isOn ? 'Waiting for market stream…' : 'Start the engine to populate market state.'}
+            <Card className="p-10 flex flex-col items-center gap-3 text-center">
+              <p className="text-[13px]" style={{ color: C.faint }}>
+                {isOn ? 'Engine is live but idle — it needs a market stream to score.' : 'Start the engine to populate market state.'}
+              </p>
+              {isOn && (
+                <button onClick={simulate} disabled={simLoading}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-[12px] font-bold transition-all disabled:opacity-50 hover:brightness-110"
+                  style={{ background: ACCENT, color: C.accentInk, fontFamily: MONO, boxShadow: `0 4px 18px ${ACCENT}2e` }}>
+                  <Waves className="w-3.5 h-3.5" /> {simLoading ? 'FEEDING STREAM…' : 'RUN SIMULATOR'}
+                </button>
+              )}
             </Card>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -223,8 +280,9 @@ export default function P1Dashboard() {
         )}
 
         {!isOn && (
-          <OfflineCTA accent={ACCENT} loading={loading} label="Engine is offline"
-            desc="Start to begin streaming market signals, trade proposals, and risk assessments in real time." onStart={start} />
+          <OfflineCTA accent={ACCENT} loading={loading || simLoading} label="Engine is offline"
+            desc="Start the engine and feed it a live market stream to see signals, trade proposals, and risk assessments in real time."
+            onStart={simulate} />
         )}
       </Main>
       <Footer />

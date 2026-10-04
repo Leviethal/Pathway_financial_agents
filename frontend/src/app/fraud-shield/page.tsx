@@ -3,12 +3,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { api, ServiceStatus, P3DecisionRecord, P3ScreenedRecord } from '@/lib/api';
+import { useClock } from '@/lib/useLiveStream';
 import {
-  Shell, TopBar, Main, Stat, Panel, Card, SectionHead, Sparkline, Table, Row, Cell, Empty,
-  Verdict, OfflineCTA, Footer, fmtVal, isHiddenKey, C, MONO, DISPLAY,
+  Shell, TopBar, Main, Stat, Panel, SectionHead, Table, Row, Cell, Empty,
+  Verdict, OfflineCTA, Footer, HeroVerdict, fmtVal, isHiddenKey, C, MONO, PRODUCTS,
 } from '@/lib/ui';
 
-const ACCENT = C.down;
+const P = PRODUCTS[2];
+const ACCENT = P.hue;
 type Rec = Record<string, unknown>;
 const truthy = (v?: string) => v === 'True' || v === 'true' || v === '1';
 
@@ -42,6 +44,7 @@ export default function P3Dashboard() {
   const stop = async () => { setLoading(true); await api.stopP3(); await load(); setLoading(false); };
 
   const isOn = !!status?.running;
+  const clock = useClock();
   const screeningHits = screened.filter((r) => truthy(r.screening_hit) || truthy(r.sender_screening_hit) || truthy(r.receiver_screening_hit)).length;
   const blocked = decisions.filter((d) => ['BLOCK', 'DECLINE', 'REJECT'].includes((d.decision ?? d.action_status ?? '').toUpperCase())).length;
   const flagged = decisions.filter((d) => truthy(d.screening_hit)).length;
@@ -50,33 +53,24 @@ export default function P3Dashboard() {
 
   return (
     <Shell>
-      <TopBar title="Fraud Shield" accent={ACCENT} icon={<ShieldAlert className="w-3.5 h-3.5" style={{ color: ACCENT }} />}
+      <TopBar title={P.title} code={P.code} accent={ACCENT} icon={<ShieldAlert className="w-4 h-4" style={{ color: ACCENT }} />}
         on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load} />
       <Main>
         {/* Hero */}
-        <Card glow={ACCENT} className="p-6 md:p-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
-            <div>
-              <p className="text-[10px] tracking-[0.16em] uppercase mb-3" style={{ fontFamily: MONO, color: C.faint }}>AML monitoring</p>
-              <div className="flex items-end gap-4 mb-3">
-                <h2 className="text-[clamp(36px,4.6vw,52px)] font-extrabold leading-[0.95] tracking-[-0.045em]" style={{ fontFamily: DISPLAY }}>
-                  {latest ? latest.decision ?? 'ALLOW' : '—'}
-                </h2>
-                {latest && <span className="mb-1.5 text-[13px]" style={{ color: C.dim }}>{latest.channel ?? ''}</span>}
-              </div>
-              <p className="text-[12px]" style={{ color: C.faint }}>
-                {isOn ? 'Pipeline screening payments' : 'Pipeline idle'} · sanctions · structuring · network risk · last update {new Date().toLocaleTimeString()}
-              </p>
-            </div>
-            <div className="rounded-xl p-4" style={{ background: C.panelHi, border: `1px solid ${C.border}` }}>
-              <p className="text-[9px] tracking-[0.14em] uppercase mb-1" style={{ fontFamily: MONO, color: C.faint }}>Risk score over time</p>
-              <Sparkline values={riskSeries} height={92} color={ACCENT} fill />
-              <div className="flex justify-between text-[8px] tracking-[0.1em]" style={{ fontFamily: MONO, color: C.faint }}>
-                <span>LOW</span><span>LIVE</span><span>HIGH</span>
-              </div>
-            </div>
-          </div>
-        </Card>
+        <HeroVerdict
+          accent={ACCENT}
+          kicker="AML payment screening"
+          verdict={latest ? String(latest.decision ?? 'ALLOW') : '—'}
+          meta={latest ? String(latest.channel ?? '') : undefined}
+          series={riskSeries}
+          seriesLabel="Risk score over time"
+          scale={['LOW', 'LIVE', 'HIGH']}
+          note={
+            <p className="text-[12px]" style={{ color: C.faint }}>
+              {isOn ? 'Pipeline screening payments' : 'Pipeline idle'} · sanctions · structuring · network risk{clock && ` · last update ${clock}`}
+            </p>
+          }
+        />
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -88,7 +82,7 @@ export default function P3Dashboard() {
 
         {/* Decisions */}
         <section>
-          <SectionHead eyebrow="Payment stream" title="Screening decisions" right={`${decisions.length} ROWS`} />
+          <SectionHead eyebrow="Payment stream" title="Screening decisions" right={`${decisions.length} ROWS`} accent={ACCENT} />
           <Panel bodyPad={false}>
             <Table cols={['Transaction', 'Sender', 'Receiver', 'Amount', 'Risk', 'Decision']}>
               {decisions.length === 0 ? (
@@ -146,7 +140,7 @@ export default function P3Dashboard() {
 
         {/* Network graph */}
         <section>
-          <SectionHead eyebrow="Transaction graph" title="Fan-in / fan-out structure" right={`${fanin.length + fanout.length} NODES`} />
+          <SectionHead eyebrow="Transaction graph" title="Fan-in / fan-out structure" right={`${fanin.length + fanout.length} NODES`} accent={ACCENT} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {([
               { title: 'Fan-in · incoming links', data: fanin, accent: C.info },

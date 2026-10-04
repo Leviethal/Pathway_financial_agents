@@ -151,6 +151,13 @@ export const api = {
   getP1Status: () => fetchJson<ServiceStatus>('/api/p1/status'),
   startP1: () => fetchJson<Record<string, unknown>>('/api/p1/start', { method: 'POST' }),
   stopP1: () => fetchJson<Record<string, unknown>>('/api/p1/stop', { method: 'POST' }),
+  /** Feed the P1 pipeline a simulated market/news stream. P1 produces no
+   *  signals until events arrive, so this is how the dashboard comes alive.
+   *  `realtime` paces emission over time (events trickle in), so the dashboard
+   *  updates live instead of jumping to a final static state. */
+  simulateP1: (events = 600, realtime = true) => fetchJson<Record<string, unknown>>('/api/p1/simulate', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ events, realtime }),
+  }),
   getP1Metrics: () => fetchJson<P1Metrics>('/api/p1/metrics'),
   getP1Signals: (limit = 50) => fetchJson<P1Signal[]>(`/api/p1/signals?limit=${limit}`),
   getP1Latency: () => fetchJson<Record<string, unknown>>('/api/p1/latency'),

@@ -1,41 +1,86 @@
 'use client';
 
-/* Pathway design system — modern, dense dashboard idiom.
- * Layout reference: P1/frontend (hero + stat grid + entity cards + KV panels,
- * all on one scroll, no tabs). Finish level: Linear / Vercel-grade —
- * refined spacing, soft depth, sparklines, one lime accent.
+/* Pathway design system — enterprise-dark.
+ * One platform, three co-equal products. Idiom: Datadog / Linear / Vercel
+ * dashboards with Stripe-grade restraint. Calm near-black canvas, hairline
+ * borders, soft elevation, a single neutral brand accent (indigo) for
+ * platform chrome, and three distinct product identity hues (sky / amber /
+ * rose) that each product owns end-to-end — landing card → dashboard.
  * Fonts: Manrope (display) · DM Sans (body) · DM Mono (labels/numerics). */
 
 import { ReactNode, CSSProperties } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Play, Square, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Play, Square, RefreshCw, Activity, Cpu, ShieldAlert, LucideIcon } from 'lucide-react';
 
 export const MONO = "'DM Mono', ui-monospace, 'SF Mono', monospace";
 export const DISPLAY = "'Manrope', system-ui, sans-serif";
 export const BODY = "'DM Sans', system-ui, sans-serif";
 
+/* ------------------------------------------------------------------ *
+ * Palette — cooler, deeper, more neutral than before. The single lime
+ * accent is retired in favour of an indigo brand + per-product hues.
+ * ------------------------------------------------------------------ */
 export const C = {
-  bg: '#0c1118',
-  panel: '#111923',
-  panelHi: '#141e29',
-  border: '#232e3b',
-  borderHi: '#334152',
-  line: '#1d2630',
-  text: '#eef2f7',
-  dim: '#9aa7b5',
-  faint: '#6b7889',
-  accent: '#c2f06c',
-  accentDim: '#9fc855',
-  up: '#b9e989',
-  down: '#ff8f84',
-  warn: '#f7c56f',
-  info: '#7dc6fa',
-  violet: '#c2adff',
+  bg: '#0a0c10',
+  panel: '#10131a',
+  panelHi: '#141821',
+  panelAlt: '#0d1016',
+  border: '#1c222c',
+  borderHi: '#2a323f',
+  line: '#171c24',
+  text: '#f2f5f9',
+  dim: '#9ba6b4',
+  faint: '#616c7d',
+  /* brand (platform chrome, primary CTAs) */
+  accent: '#7c8cff',
+  accentDim: '#5e6ee0',
+  accentInk: '#0a0b1a',
+  /* semantic */
+  up: '#46d39a',
+  down: '#f4738a',
+  warn: '#f0b35b',
+  info: '#5bb8f5',
+  violet: '#b49cff',
 };
 
-/** Soft radial glow background. */
+/* Product identity — the single source of truth shared by the landing
+ * grid and every dashboard header. `code` is the internal phase label. */
+export interface Product {
+  code: 'P1' | 'P2' | 'P3';
+  href: string;
+  statusKey: 'p1' | 'p2' | 'p3';
+  icon: LucideIcon;
+  hue: string;          // identity color
+  kicker: string;       // category eyebrow
+  title: string;        // product name
+  tagline: string;      // one-line value prop (landing card)
+  blurb: string;        // supporting sentence
+}
+
+export const PRODUCTS: Product[] = [
+  {
+    code: 'P1', href: '/streaming-intelligence', statusKey: 'p1', icon: Activity,
+    hue: '#5bb8f5', kicker: 'Trading signals', title: 'Streaming Intelligence',
+    tagline: 'Market signals, the instant the market moves.',
+    blurb: 'Live multi-horizon scoring across every asset, with a confidence read on every call.',
+  },
+  {
+    code: 'P2', href: '/fraud-engine-mvp', statusKey: 'p2', icon: Cpu,
+    hue: '#f0b35b', kicker: 'Fraud detection', title: 'Fraud Engine',
+    tagline: 'Every transaction scored before it settles.',
+    blurb: 'Real-time risk scoring that opens cases and drafts reports automatically.',
+  },
+  {
+    code: 'P3', href: '/fraud-shield', statusKey: 'p3', icon: ShieldAlert,
+    hue: '#f4738a', kicker: 'AML monitoring', title: 'Fraud Shield',
+    tagline: 'Sanctions, structuring and network risk — caught in flight.',
+    blurb: 'Screen every payment against global watchlists and trace the money graph.',
+  },
+];
+
+/** Calm enterprise canvas — a faint cool vignette, no neon glow. */
 export const PAGE_BG =
-  'radial-gradient(1200px 520px at 72% -8%, #18283a 0%, transparent 55%), radial-gradient(900px 500px at 8% 0%, #121b26 0%, transparent 50%), #0b1017';
+  'radial-gradient(1100px 620px at 50% -12%, #11161f 0%, transparent 60%), #090b0f';
 
 /* ------------------------------------------------------------------ *
  * Value formatting — keep raw timestamps/epochs/long floats out of the UI.
@@ -94,16 +139,33 @@ export function fmtVal(key: string, v: unknown): string {
 
 /* ------------------------------------------------------------------ */
 
-export function LiveDot({ on, size = 7 }: { on: boolean; size?: number }) {
+export function LiveDot({ on, size = 7, color }: { on: boolean; size?: number; color?: string }) {
+  const c = color ?? C.up;
   return (
     <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
       {on && (
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style={{ background: C.accent }} />
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style={{ background: c }} />
       )}
       <span
         className="relative inline-flex rounded-full"
-        style={{ width: size, height: size, background: on ? C.accent : C.faint, boxShadow: on ? `0 0 10px ${C.accent}88` : 'none' }}
+        style={{ width: size, height: size, background: on ? c : C.faint, boxShadow: on ? `0 0 10px ${c}99` : 'none' }}
       />
+    </span>
+  );
+}
+
+/** Small transport pill: shows whether data is arriving by live push
+ *  (WebSocket/SSE connected) or falling back to polling. */
+export function LiveBadge({ streaming, accent }: { streaming: boolean; accent: string }) {
+  const color = streaming ? accent : C.faint;
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] tracking-[0.12em]"
+      style={{ fontFamily: MONO, color, background: `${color}14`, border: `1px solid ${color}33` }}
+      title={streaming ? 'Streaming over live connection' : 'Live connection down — polling'}
+    >
+      <LiveDot on={streaming} size={5} color={accent} />
+      {streaming ? 'STREAM' : 'POLLING'}
     </span>
   );
 }
@@ -116,23 +178,44 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Sticky product header: back, mark, title, live state, actions. */
+/** Brand mark — the Pathway monogram, used in nav and dashboard headers. */
+export function Brand({ size = 26 }: { size?: number }) {
+  return (
+    <span
+      className="inline-grid place-items-center rounded-[7px] shrink-0"
+      style={{
+        width: size, height: size,
+        background: `linear-gradient(145deg, ${C.accent}, ${C.accentDim})`,
+        boxShadow: `0 2px 10px ${C.accent}40, inset 0 1px 0 rgba(255,255,255,0.18)`,
+      }}
+    >
+      <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24" fill="none">
+        <path d="M5 19 L12 5 L19 19" stroke={C.accentInk} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="13.5" r="1.9" fill={C.accentInk} />
+      </svg>
+    </span>
+  );
+}
+
+/** Sticky product header: back, product mark, title, live state, actions. */
 export function TopBar({
-  title, accent, icon, on, loading, onStart, onStop, onRefresh, extra,
+  title, accent, icon, on, loading, onStart, onStop, onRefresh, extra, code,
 }: {
   title: string; accent: string; icon: ReactNode; on: boolean; loading?: boolean;
-  onStart: () => void; onStop: () => void; onRefresh: () => void; extra?: ReactNode;
+  onStart: () => void; onStop: () => void; onRefresh: () => void; extra?: ReactNode; code?: string;
 }) {
   return (
     <header
       className="sticky top-0 z-40 backdrop-blur-xl"
-      style={{ borderBottom: `1px solid ${C.border}`, background: 'rgba(11,16,23,0.72)' }}
+      style={{ borderBottom: `1px solid ${C.border}`, background: 'rgba(9,11,15,0.78)' }}
     >
-      <div className="max-w-[1320px] mx-auto flex items-center justify-between px-6 md:px-10 h-[56px]">
+      {/* product identity hairline */}
+      <span className="block h-px w-full" style={{ background: `linear-gradient(90deg, ${accent}, transparent 70%)` }} />
+      <div className="max-w-[1320px] mx-auto flex items-center justify-between px-6 md:px-10 h-[58px]">
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/"
-            className="transition-colors shrink-0 -ml-1 p-1 rounded-md"
+            className="transition-colors shrink-0 -ml-1 p-1.5 rounded-md"
             style={{ color: C.faint }}
             onMouseEnter={(e) => (e.currentTarget.style.color = C.text)}
             onMouseLeave={(e) => (e.currentTarget.style.color = C.faint)}
@@ -140,20 +223,29 @@ export function TopBar({
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div
-            className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-            style={{ background: `${accent}1a`, border: `1px solid ${accent}2e` }}
+            className="w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0"
+            style={{ background: `${accent}18`, border: `1px solid ${accent}33` }}
           >
             {icon}
           </div>
-          <span className="text-[15px] font-bold tracking-[-0.01em] truncate" style={{ fontFamily: DISPLAY }}>
-            {title}
-          </span>
-          <span className="flex items-center gap-2 pl-3 ml-1" style={{ borderLeft: `1px solid ${C.border}` }}>
-            <LiveDot on={on} size={7} />
-            <span className="text-[10px] tracking-[0.1em] font-medium" style={{ fontFamily: MONO, color: on ? C.accent : C.faint }}>
-              {on ? 'LIVE' : 'OFFLINE'}
+          <div className="flex flex-col min-w-0 leading-tight">
+            <div className="flex items-center gap-2">
+              <span className="text-[15px] font-bold tracking-[-0.01em] truncate" style={{ fontFamily: DISPLAY }}>
+                {title}
+              </span>
+              {code && (
+                <span className="text-[9px] px-1.5 py-0.5 rounded" style={{ fontFamily: MONO, color: accent, background: `${accent}14`, border: `1px solid ${accent}2e` }}>
+                  {code}
+                </span>
+              )}
+            </div>
+            <span className="flex items-center gap-1.5 mt-0.5">
+              <LiveDot on={on} size={6} color={accent} />
+              <span className="text-[9px] tracking-[0.14em] font-medium" style={{ fontFamily: MONO, color: on ? accent : C.faint }}>
+                {on ? 'LIVE' : 'OFFLINE'}
+              </span>
             </span>
-          </span>
+          </div>
           {extra}
         </div>
         <div className="flex items-center gap-2">
@@ -183,7 +275,7 @@ export function TopBar({
               onClick={onStart}
               disabled={loading}
               className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[12px] font-bold transition-all disabled:opacity-50 hover:brightness-110"
-              style={{ background: accent, color: '#0c1500', fontFamily: MONO, boxShadow: `0 4px 18px ${accent}33` }}
+              style={{ background: accent, color: C.accentInk, fontFamily: MONO, boxShadow: `0 4px 18px ${accent}2e` }}
             >
               <Play className="w-3 h-3" fill="currentColor" /> START
             </button>
@@ -195,15 +287,18 @@ export function TopBar({
 }
 
 export function Main({ children }: { children: ReactNode }) {
-  return <main className="max-w-[1320px] mx-auto px-6 md:px-10 py-8 space-y-6">{children}</main>;
+  return <main className="max-w-[1320px] mx-auto px-6 md:px-10 py-8 space-y-7">{children}</main>;
 }
 
 /** Eyebrow + heading + optional right-side count. */
-export function SectionHead({ eyebrow, title, right }: { eyebrow: string; title: string; right?: ReactNode }) {
+export function SectionHead({ eyebrow, title, right, accent }: { eyebrow: string; title: string; right?: ReactNode; accent?: string }) {
   return (
     <div className="flex items-end justify-between mb-3.5">
       <div>
-        <p className="text-[10px] tracking-[0.14em] uppercase mb-1.5" style={{ fontFamily: MONO, color: C.faint }}>{eyebrow}</p>
+        <p className="text-[10px] tracking-[0.16em] uppercase mb-1.5 flex items-center gap-2" style={{ fontFamily: MONO, color: C.faint }}>
+          {accent && <span className="inline-block w-5 h-px" style={{ background: accent }} />}
+          {eyebrow}
+        </p>
         <h3 className="text-[17px] font-bold tracking-[-0.01em] leading-none" style={{ fontFamily: DISPLAY }}>{title}</h3>
       </div>
       {right != null && (
@@ -222,15 +317,15 @@ export function Stat({
   return (
     <div
       className="relative rounded-xl p-[18px] flex flex-col gap-2 overflow-hidden"
-      style={{ minHeight: 116, background: C.panel, border: `1px solid ${C.border}` }}
+      style={{ minHeight: 118, background: C.panel, border: `1px solid ${C.border}` }}
     >
-      <span className="text-[9px] tracking-[0.13em] uppercase" style={{ fontFamily: MONO, color: C.faint }}>{label}</span>
-      <strong className="text-[27px] leading-none font-extrabold tracking-[-0.045em]" style={{ fontFamily: DISPLAY, color: color ?? C.text }}>
+      <span className="text-[9px] tracking-[0.14em] uppercase" style={{ fontFamily: MONO, color: C.faint }}>{label}</span>
+      <strong className="text-[28px] leading-none font-extrabold tracking-[-0.045em]" style={{ fontFamily: DISPLAY, color: color ?? C.text }}>
         {value}
       </strong>
-      {sub && <small className="text-[10px] mt-auto" style={{ color: C.faint }}>{sub}</small>}
+      {sub && <small className="text-[10px] mt-auto relative z-10" style={{ color: C.faint }}>{sub}</small>}
       {trend && trend.length > 1 && (
-        <div className="absolute bottom-0 right-0 left-0 opacity-60" style={{ pointerEvents: 'none' }}>
+        <div className="absolute bottom-0 right-0 left-0 opacity-55" style={{ pointerEvents: 'none' }}>
           <Sparkline values={trend} height={34} color={color ?? C.accent} fill />
         </div>
       )}
@@ -238,7 +333,7 @@ export function Stat({
   );
 }
 
-/** Inline SVG sparkline — the signature trend motif from P1/frontend. */
+/** Inline SVG sparkline — the signature trend motif. */
 export function Sparkline({
   values, height = 60, color = C.accent, fill = false, strokeWidth = 2,
 }: {
@@ -269,7 +364,7 @@ export function Sparkline({
         <>
           <defs>
             <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity="0.28" />
+              <stop offset="0%" stopColor={color} stopOpacity="0.26" />
               <stop offset="100%" stopColor={color} stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -339,7 +434,7 @@ export function EntityCard({ name, tag, tagColor, children }: {
   );
 }
 
-/** Key/value list inside a panel (P1 `.learning-list`). */
+/** Key/value list inside a panel. */
 export function KV({ rows }: { rows: [string, ReactNode][] }) {
   return (
     <div className="flex flex-col">
@@ -457,7 +552,7 @@ export function OfflineCTA({ label, desc, accent, onStart, loading }: {
         onClick={onStart}
         disabled={loading}
         className="mt-1 flex items-center gap-2 px-5 py-2.5 rounded-lg text-[12px] font-bold transition-all disabled:opacity-50 hover:brightness-110"
-        style={{ background: accent, color: '#0c1500', fontFamily: MONO, boxShadow: `0 4px 18px ${accent}33` }}
+        style={{ background: accent, color: C.accentInk, fontFamily: MONO, boxShadow: `0 4px 18px ${accent}2e` }}
       >
         <Play className="w-3.5 h-3.5" fill="currentColor" /> START
       </button>
@@ -465,10 +560,46 @@ export function OfflineCTA({ label, desc, accent, onStart, loading }: {
   );
 }
 
+/** Dashboard-local hero: oversized live verdict + inline trend, product-tinted. */
+export function HeroVerdict({
+  accent, kicker, verdict, meta, note, series, seriesLabel, scale,
+}: {
+  accent: string; kicker: string; verdict: ReactNode; meta?: ReactNode; note?: ReactNode;
+  series: number[]; seriesLabel: string; scale: [string, string, string];
+}) {
+  return (
+    <Card glow={accent} className="p-6 md:p-7 overflow-hidden" style={{ background: `linear-gradient(130deg, ${accent}0a, transparent 55%), ${C.panel}` }}>
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
+        <div>
+          <p className="text-[10px] tracking-[0.18em] uppercase mb-3 flex items-center gap-2" style={{ fontFamily: MONO, color: C.faint }}>
+            <span className="inline-block w-5 h-px" style={{ background: accent }} />{kicker}
+          </p>
+          <div className="flex items-end gap-4 mb-3 flex-wrap">
+            <h2 className="text-[clamp(38px,5vw,56px)] font-extrabold leading-[0.92] tracking-[-0.05em]" style={{ fontFamily: DISPLAY }}>
+              {verdict}
+            </h2>
+            {meta && <span className="mb-1.5 text-[13px]" style={{ color: C.dim }}>{meta}</span>}
+          </div>
+          {note}
+        </div>
+        <div className="rounded-xl p-4" style={{ background: C.panelAlt, border: `1px solid ${C.border}` }}>
+          <p className="text-[9px] tracking-[0.14em] uppercase mb-1" style={{ fontFamily: MONO, color: C.faint }}>{seriesLabel}</p>
+          <Sparkline values={series} height={92} color={accent} fill strokeWidth={2} />
+          <div className="flex justify-between text-[8px] tracking-[0.1em]" style={{ fontFamily: MONO, color: C.faint }}>
+            <span>{scale[0]}</span><span>{scale[1]}</span><span>{scale[2]}</span>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="max-w-[1320px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between" style={{ borderTop: `1px solid ${C.border}` }}>
-      <span className="text-[10px] tracking-[0.08em]" style={{ fontFamily: MONO, color: C.faint }}>PATHWAY STREAMING · FAST LOCAL INFERENCE</span>
+    <footer className="max-w-[1320px] mx-auto px-6 md:px-10 py-6 flex items-center justify-between" style={{ borderTop: `1px solid ${C.border}` }}>
+      <span className="flex items-center gap-2 text-[10px] tracking-[0.08em]" style={{ fontFamily: MONO, color: C.faint }}>
+        <Brand size={16} /> PATHWAY · STREAMING FINANCIAL INTELLIGENCE
+      </span>
       <span className="text-[10px] tracking-[0.08em]" style={{ fontFamily: MONO, color: C.faint }}>© 2026 Pathway Intelligence</span>
     </footer>
   );

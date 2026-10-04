@@ -3,12 +3,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Bot, Cpu } from 'lucide-react';
 import { api, ServiceStatus, P2Metrics, P2Decision } from '@/lib/api';
+import { useClock } from '@/lib/useLiveStream';
 import {
-  Shell, TopBar, Main, Stat, Panel, Card, SectionHead, Sparkline, Table, Row, Cell, Empty,
-  Meter, Verdict, OfflineCTA, Footer, toTime, C, MONO, DISPLAY,
+  Shell, TopBar, Main, Stat, Panel, SectionHead, Table, Row, Cell, Empty,
+  Meter, Verdict, OfflineCTA, Footer, HeroVerdict, toTime, C, MONO, PRODUCTS,
 } from '@/lib/ui';
 
-const ACCENT = C.warn;
+const P = PRODUCTS[1];
+const ACCENT = P.hue;
 type Rec = Record<string, unknown>;
 
 export default function P2Dashboard() {
@@ -37,6 +39,7 @@ export default function P2Dashboard() {
 
   const isOn = !!status?.engine?.running;
   const agentOn = !!status?.agent?.running;
+  const clock = useClock();
   const flags = decisions.filter((d) => d.action === 'FLAG').length;
   const declines = decisions.filter((d) => d.action === 'DECLINE').length;
   const allows = decisions.filter((d) => d.action === 'ALLOW').length;
@@ -47,7 +50,7 @@ export default function P2Dashboard() {
 
   return (
     <Shell>
-      <TopBar title="Fraud Engine" accent={ACCENT} icon={<Cpu className="w-3.5 h-3.5" style={{ color: ACCENT }} />}
+      <TopBar title={P.title} code={P.code} accent={ACCENT} icon={<Cpu className="w-4 h-4" style={{ color: ACCENT }} />}
         on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load}
         extra={
           isOn && !agentOn ? (
@@ -64,30 +67,21 @@ export default function P2Dashboard() {
         } />
       <Main>
         {/* Hero */}
-        <Card glow={ACCENT} className="p-6 md:p-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-center">
-            <div>
-              <p className="text-[10px] tracking-[0.16em] uppercase mb-3" style={{ fontFamily: MONO, color: C.faint }}>Real-time scoring</p>
-              <div className="flex items-end gap-4 mb-3">
-                <h2 className="text-[clamp(36px,4.6vw,52px)] font-extrabold leading-[0.95] tracking-[-0.045em]" style={{ fontFamily: DISPLAY }}>
-                  {latest ? latest.action ?? 'ALLOW' : '—'}
-                </h2>
-                {latest && <span className="mb-1.5 text-[13px]" style={{ color: C.dim }}>{latest.scenario ?? latest.channel ?? ''}</span>}
-              </div>
-              <p className="text-[12px]" style={{ color: C.faint }}>
-                {isOn ? 'Engine streaming transactions' : 'Engine idle'}
-                {agentOn ? ' · case agent live' : ''} · last update {new Date().toLocaleTimeString()}
-              </p>
-            </div>
-            <div className="rounded-xl p-4" style={{ background: C.panelHi, border: `1px solid ${C.border}` }}>
-              <p className="text-[9px] tracking-[0.14em] uppercase mb-1" style={{ fontFamily: MONO, color: C.faint }}>Composite risk over time</p>
-              <Sparkline values={riskSeries} height={92} color={ACCENT} fill />
-              <div className="flex justify-between text-[8px] tracking-[0.1em]" style={{ fontFamily: MONO, color: C.faint }}>
-                <span>LOW</span><span>LIVE</span><span>HIGH</span>
-              </div>
-            </div>
-          </div>
-        </Card>
+        <HeroVerdict
+          accent={ACCENT}
+          kicker="Real-time transaction scoring"
+          verdict={latest ? String(latest.action ?? 'ALLOW') : '—'}
+          meta={latest ? String(latest.scenario ?? latest.channel ?? '') : undefined}
+          series={riskSeries}
+          seriesLabel="Composite risk over time"
+          scale={['LOW', 'LIVE', 'HIGH']}
+          note={
+            <p className="text-[12px]" style={{ color: C.faint }}>
+              {isOn ? 'Engine streaming transactions' : 'Engine idle'}
+              {agentOn ? ' · case agent live' : ''}{clock && ` · last update ${clock}`}
+            </p>
+          }
+        />
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -101,7 +95,7 @@ export default function P2Dashboard() {
 
         {/* Decisions table */}
         <section>
-          <SectionHead eyebrow="Transaction stream" title="Scored decisions" right={`${decisions.length} ROWS`} />
+          <SectionHead eyebrow="Transaction stream" title="Scored decisions" right={`${decisions.length} ROWS`} accent={ACCENT} />
           <Panel bodyPad={false}>
             <Table cols={['Transaction', 'Sender', 'Receiver', 'Amount', 'Scenario', 'Risk', 'Decision']}>
               {decisions.length === 0 ? (
