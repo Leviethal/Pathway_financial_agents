@@ -20,10 +20,10 @@ Thumbs.db
 .env.local
 
 # Runtime model/state artifacts
-state/*.pkl
-state/*.txt
-state/*.json
-state/*.jsonl
+**/state/*.pkl
+**/state/*.txt
+**/state/*.json
+**/state/*.jsonl
 
 # Generated stream data
 data/transactions.jsonl

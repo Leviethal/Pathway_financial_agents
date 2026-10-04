@@ -9,6 +9,11 @@ venv/
 data/raw/*
 data/processed/*
 data/streams/*
+data/*
+
+models/*
+
+output/*
 
 !data/raw/.gitkeep
 !data/processed/.gitkeep

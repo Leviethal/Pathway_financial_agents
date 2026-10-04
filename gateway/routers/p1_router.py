@@ -1,7 +1,8 @@
 import httpx
 import asyncio
 import websockets
-from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
+from pathlib import Path
+from fastapi import APIRouter, HTTPException, WebSocket
 from typing import Dict, Any
 from gateway.services.process_manager import manager
 from gateway.config import settings, P1_DIR
@@ -13,15 +14,19 @@ async def proxy_request(method: str, path: str, json_data: dict = None, params: 
         raise HTTPException(status_code=503, detail="P1 is offline. Call /start first.")
     url = f"{settings.P1_BASE_URL}{path}"
     async with httpx.AsyncClient(timeout=30.0) as client:
-        try:
-            response = await client.request(method, url, json=json_data, params=params)
-            return response.json()
-        except httpx.RequestError as exc:
-            raise HTTPException(status_code=502, detail=f"Proxy error: {exc}")
+        for attempt in range(4):
+            try:
+                response = await client.request(method, url, json=json_data, params=params)
+                return response.json()
+            except httpx.RequestError as exc:
+                if attempt == 3:
+                    raise HTTPException(status_code=502, detail=f"Proxy error: {exc}")
+                await asyncio.sleep(1.5)
 
 @router.post("/start")
 async def start_p1():
-    cmd = [settings.PYTHON_EXEC, "-m", "uvicorn", "app.main:app", "--host", settings.HOST, "--port", str(settings.P1_PORT)]
+    uvicorn_bin = settings.P1_UVICORN if Path(settings.P1_UVICORN).exists() else "uvicorn"
+    cmd = [uvicorn_bin, "app.main:app", "--host", settings.HOST, "--port", str(settings.P1_PORT)]
     return manager.start_service("p1", cmd, cwd=P1_DIR / "backend")
 
 @router.post("/stop")

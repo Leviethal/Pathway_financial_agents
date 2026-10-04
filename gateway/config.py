@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     
     P1_PORT: int = 8001
     P1_BASE_URL: str = "http://localhost:8001"
-    PYTHON_EXEC: str = sys.executable
+    
+    P1_PYTHON: str = str(P1_DIR / "venv" / "bin" / "python")
+    P1_UVICORN: str = str(P1_DIR / "venv" / "bin" / "uvicorn")
+    P2_PYTHON: str = str(P2_DIR / "venv" / "bin" / "python")
+    P3_PYTHON: str = str(P3_DIR / "venv" / "bin" / "python")
 
 settings = Settings()

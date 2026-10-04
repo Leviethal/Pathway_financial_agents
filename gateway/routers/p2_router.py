@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from gateway.services.process_manager import manager
@@ -8,17 +9,20 @@ from gateway.config import settings, P2_DIR
 router = APIRouter(prefix="/api/p2", tags=["P2 Streaming Fraud Engine"])
 
 class P2StartRequest(BaseModel):
-    mode: str = "pathway" 
+    mode: str = "pathway"
 
 @router.post("/start")
 async def start_p2(req: P2StartRequest):
-    if req.mode not in ["stream", "batch", "pathway"]: raise HTTPException(status_code=400, detail="Invalid mode.")
-    cmd = [settings.PYTHON_EXEC, "app.py", "--mode", req.mode]
+    if req.mode not in ["stream", "batch", "pathway"]:
+        raise HTTPException(status_code=400, detail="Invalid mode.")
+    python_bin = settings.P2_PYTHON if Path(settings.P2_PYTHON).exists() else "python3"
+    cmd = [python_bin, "app.py", "--mode", req.mode]
     return manager.start_service("p2_engine", cmd, cwd=P2_DIR)
 
 @router.post("/start-agent")
 async def start_p2_agent():
-    cmd = [settings.PYTHON_EXEC, "case_agent.py"]
+    python_bin = settings.P2_PYTHON if Path(settings.P2_PYTHON).exists() else "python3"
+    cmd = [python_bin, "case_agent.py"]
     return manager.start_service("p2_agent", cmd, cwd=P2_DIR)
 
 @router.post("/stop")
@@ -31,7 +35,7 @@ async def status_p2():
 
 def get_p2_jsonl(filename: str, limit: int = 50):
     filepath = P2_DIR / "state" / filename
-    return read_tail_jsonl(filepath, limit) if filepath.exists() else {"error": f"{filename} not found."}
+    return read_tail_jsonl(filepath, limit) if filepath.exists() else []
 
 @router.get("/metrics")
 async def get_p2_metrics():
