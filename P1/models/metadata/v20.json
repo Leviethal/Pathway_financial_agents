@@ -1,0 +1,25 @@
+{
+  "version": "v20",
+  "parent_version": "v19",
+  "trained_at": "2026-10-04T14:08:07.172594+00:00",
+  "feature_schema": [
+    "return_5s",
+    "return_1m",
+    "return_5m",
+    "volatility_1m",
+    "volatility_5m",
+    "momentum_1m",
+    "momentum_5m",
+    "volume_30s",
+    "volume_5m",
+    "news_sentiment_5m",
+    "news_count_5m",
+    "anomaly_score"
+  ],
+  "metrics": {
+    "accuracy": 0.5370370370370371,
+    "brier": 0.28133160773640403,
+    "validation_rows": 108
+  },
+  "status": "production"
+}

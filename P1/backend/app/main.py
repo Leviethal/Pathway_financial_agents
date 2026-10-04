@@ -48,6 +48,11 @@ async def lifespan(app: FastAPI):
                 service.process_news(news)
                 app.state.knowledge.add(news.asset, news.model_dump(mode="json"))
                 live_connections.publish({"type": "news", "data": news.model_dump(mode="json")})
+            if index % 50 == 25:
+                company_event = simulator.company_event(index)
+                service.process_news(company_event)
+                app.state.knowledge.add(company_event.asset, company_event.model_dump(mode="json"))
+                live_connections.publish({"type": "event", "data": company_event.model_dump(mode="json")})
             if result.get("prediction_id"):
                 predicted_return = (result["prediction"] - 0.5) * 0.10
                 pending.append((index + 3, result["prediction_id"], event.asset,
