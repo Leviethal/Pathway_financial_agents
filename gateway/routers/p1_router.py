@@ -26,7 +26,8 @@ async def proxy_request(method: str, path: str, json_data: dict = None, params: 
 @router.post("/start")
 async def start_p1():
     uvicorn_bin = settings.P1_UVICORN if Path(settings.P1_UVICORN).exists() else "uvicorn"
-    cmd = [uvicorn_bin, "app.main:app", "--host", settings.HOST, "--port", str(settings.P1_PORT)]
+    backend_dir = str(P1_DIR / "backend")
+    cmd = [uvicorn_bin, "app.main:app", "--host", settings.HOST, "--port", str(settings.P1_PORT), "--app-dir", backend_dir]
     return manager.start_service("p1", cmd, cwd=P1_DIR / "backend")
 
 @router.post("/stop")
@@ -91,6 +92,18 @@ async def get_alerts(limit: int = 100): return await proxy_request("GET", "/aler
 async def get_risk(): return await proxy_request("GET", "/risk")
 @router.get("/learning")
 async def get_learning(): return await proxy_request("GET", "/learning")
+@router.get("/market")
+async def get_market(): return await proxy_request("GET", "/market")
+@router.get("/trade-proposals")
+async def get_trade_proposals(limit: int = 100): return await proxy_request("GET", "/trade-proposals", params={"limit": limit})
+@router.get("/news")
+async def get_news(limit: int = 100): return await proxy_request("GET", "/news", params={"limit": limit})
+@router.get("/performance")
+async def get_performance(): return await proxy_request("GET", "/performance")
+@router.get("/history")
+async def get_history(asset: str = None, limit: int = 300): return await proxy_request("GET", "/history", params={k: v for k, v in {"asset": asset, "limit": limit}.items() if v is not None})
+@router.get("/config")
+async def get_config(): return await proxy_request("GET", "/config")
 @router.post("/simulate")
 async def post_simulate(body: Dict[str, Any]): return await proxy_request("POST", "/simulate", json_data=body)
 @router.post("/backtest")

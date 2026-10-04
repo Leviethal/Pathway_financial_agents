@@ -76,6 +76,12 @@ export const api = {
   getP1Metrics: () => fetchJson<P1Metrics>('/api/p1/metrics'),
   getP1Signals: (limit = 50) => fetchJson<P1Signal[]>(`/api/p1/signals?limit=${limit}`),
   getP1Risk: () => fetchJson<Record<string, unknown>>('/api/p1/risk'),
+  getP1Market: () => fetchJson<Record<string, unknown>>('/api/p1/market'),
+  getP1TradeProposals: (limit = 100) => fetchJson<Record<string, unknown>[]>(`/api/p1/trade-proposals?limit=${limit}`),
+  getP1News: (limit = 100) => fetchJson<Record<string, unknown>[]>(`/api/p1/news?limit=${limit}`),
+  getP1Performance: () => fetchJson<Record<string, unknown>>('/api/p1/performance'),
+  getP1History: (asset?: string, limit = 300) => fetchJson<Record<string, unknown>>(`/api/p1/history?limit=${limit}${asset ? `&asset=${asset}` : ''}`),
+  getP1Config: () => fetchJson<Record<string, unknown>>('/api/p1/config'),
 
   getP2Status: () => fetchJson<ServiceStatus>('/api/p2/status'),
   startP2: (mode = 'pathway') => fetchJson<Record<string, unknown>>('/api/p2/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode }) }),
