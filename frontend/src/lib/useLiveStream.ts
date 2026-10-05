@@ -36,7 +36,7 @@ export function useLiveStream(
   const [connected, setConnected] = useState(false);
   // keep the latest callback without re-subscribing on every render
   const cbRef = useRef(onMessage);
-  cbRef.current = onMessage;
+  useEffect(() => { cbRef.current = onMessage; }, [onMessage]);
 
   const closeRef = useRef<() => void>(() => {});
   const retryRef = useRef(0);
@@ -54,7 +54,7 @@ export function useLiveStream(
 
   useEffect(() => {
     stoppedRef.current = false;
-    if (!enabled) { setConnected(false); return; }
+    if (!enabled) return;
 
     const scheduleReconnect = () => {
       if (stoppedRef.current) return;
@@ -90,13 +90,12 @@ export function useLiveStream(
     connect();
     return () => {
       stoppedRef.current = true;
-      setConnected(false);
       if (timerRef.current) clearTimeout(timerRef.current);
       try { closeRef.current(); } catch { /* noop */ }
     };
   }, [path, transport, enabled, handle]);
 
-  return { connected };
+  return { connected: enabled && connected };
 }
 
 /**
@@ -126,14 +125,12 @@ export function useApproach(
 
   const [shown, setShown] = useState(from);
   const shownRef = useRef(from);
-  const goalRef = useRef(goal);
-  goalRef.current = goal;
 
   useEffect(() => {
     let raf = 0;
     const step = () => {
       const cur = shownRef.current;
-      const g = goalRef.current;
+      const g = goal;
       const next = cur + (g - cur) * 0.12; // critically-damped-ish follow
       const done = Math.abs(g - next) < Math.abs(g) * 1e-4 || Math.abs(g - next) < 1e-6;
       const val = done ? g : next;
@@ -169,12 +166,19 @@ export function useGrowthProgress(ids: Array<string | undefined>, full: number, 
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!active) { seen.current = new Set(); setCount(0); return; }
+    if (!active) {
+      const timer = setTimeout(() => { seen.current = new Set(); setCount(0); }, 0);
+      return () => clearTimeout(timer);
+    }
     let added = false;
     for (const id of ids) {
       if (id && !seen.current.has(id)) { seen.current.add(id); added = true; }
     }
-    if (added) setCount(seen.current.size);
+    if (added) {
+      const nextCount = seen.current.size;
+      const timer = setTimeout(() => setCount(nextCount), 0);
+      return () => clearTimeout(timer);
+    }
   }, [ids, active]);
 
   return ramp(count, full);

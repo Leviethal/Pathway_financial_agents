@@ -1,5 +1,6 @@
 from pathlib import Path
-from fastapi import APIRouter, HTTPException
+import asyncio
+from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from gateway.services.process_manager import manager
 from gateway.services.file_reader import read_tail_csv, count_lines, tally_csv
 from gateway.services.reset import reset_dirs
@@ -7,8 +8,36 @@ from gateway.services.reset import reset_dirs
 _BLOCK = {"BLOCK", "DECLINE", "REJECT"}
 _TRUE = {"True", "true", "1"}
 from gateway.config import settings, P3_DIR
+from gateway.services.csv_stream import CsvTail
 
 router = APIRouter(prefix="/api/p3", tags=["P3 Real-Time Fraud Shield"])
+
+
+@router.websocket("/ws/live")
+async def websocket_live(websocket: WebSocket):
+    await websocket.accept()
+    if not manager.is_running("p3"):
+        await websocket.close(code=1011, reason="P3 not running")
+        return
+
+    tails = {
+        "screened": CsvTail(P3_DIR / "output" / "screened_transactions.csv"),
+        "decision": CsvTail(P3_DIR / "output" / "decisions.csv"),
+    }
+    try:
+        while manager.is_running("p3"):
+            for event_type, tail in tails.items():
+                rows = await asyncio.to_thread(tail.read_new_rows)
+                for row in rows:
+                    await websocket.send_json({"type": event_type, "data": row})
+            await asyncio.sleep(0.2)
+    except WebSocketDisconnect:
+        pass
+    except (RuntimeError, OSError):
+        try:
+            await websocket.close(code=1011, reason="P3 output stream stopped")
+        except RuntimeError:
+            pass
 
 _REQUIRED_MODELS = [
     P3_DIR / "models" / "lightgbm_fraud.txt",

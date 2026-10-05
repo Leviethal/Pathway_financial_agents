@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { api, ServiceStatus, P3DecisionRecord, P3ScreenedRecord } from '@/lib/api';
-import { useClock, useApproach, ramp } from '@/lib/useLiveStream';
+import { useClock, useApproach, ramp, useLiveStream, LiveMessage } from '@/lib/useLiveStream';
 import {
   Shell, TopBar, Main, Stat, Panel, SectionHead, Table, Row, Cell, Empty,
   Verdict, OfflineCTA, Footer, HeroVerdict, ResetButton,
@@ -65,7 +65,34 @@ export default function P3Dashboard() {
   }, []);
   const total = counts.decisions;
 
-  useEffect(() => { load(); const id = setInterval(load, 5000); return () => clearInterval(id); }, [load]);
+  useEffect(() => {
+    const initial = setTimeout(load, 0);
+    const id = setInterval(load, 5000);
+    return () => { clearTimeout(initial); clearInterval(id); };
+  }, [load]);
+
+  const onLive = useCallback((message: LiveMessage) => {
+    if (message.type === 'decision') {
+      const row = message.data as P3DecisionRecord;
+      setDecisions((current) => [row, ...current.filter((item) => item.transaction_id !== row.transaction_id)].slice(0, 40));
+      setCounts((current) => {
+        const decision = (row.decision ?? row.action_status ?? '').toUpperCase();
+        const hit = truthy(row.screening_hit);
+        return {
+          ...current,
+          decisions: current.decisions + 1,
+          blocked: current.blocked + (['BLOCK', 'DECLINE', 'REJECT'].includes(decision) ? 1 : 0),
+          hits: current.hits + (hit ? 1 : 0),
+          flagged: current.flagged + (hit ? 1 : 0),
+        };
+      });
+    } else if (message.type === 'screened') {
+      const row = message.data as P3ScreenedRecord;
+      setScreened((current) => [row, ...current.filter((item) => item.transaction_id !== row.transaction_id)].slice(0, 40));
+      setCounts((current) => ({ ...current, screened: current.screened + 1 }));
+    }
+  }, []);
+  const { connected: streaming } = useLiveStream('/api/p3/ws/live', 'ws', !!status?.running, onLive);
 
   const start = async () => { setLoading(true); await api.startP3(); await load(); setLoading(false); };
   const stop = async () => { setLoading(true); await api.stopP3(); await load(); setLoading(false); };
@@ -92,7 +119,7 @@ export default function P3Dashboard() {
     <Shell>
       <TopBar title={P.title} code={P.code} accent={ACCENT} icon={<ShieldAlert className="w-4 h-4" style={{ color: ACCENT }} />}
         on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load}
-        extra={<ResetButton onReset={reset} busy={resetting} />} />
+        extra={<>{isOn && <span className="text-[10px] font-medium" style={{ fontFamily: MONO, color: streaming ? C.up : C.warn }}>{streaming ? 'LIVE' : 'RECONNECTING'}</span>}<ResetButton onReset={reset} busy={resetting} /></>} />
       <Main>
         {/* Hero */}
         <HeroVerdict

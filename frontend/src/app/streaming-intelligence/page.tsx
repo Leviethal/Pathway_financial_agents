@@ -38,19 +38,19 @@ function Bench({ b, progress, lives, run }: {
   b: P1Bench; progress: number; lives: Record<string, number | undefined>; run: boolean;
 }) {
   const liveVal = b.live ? lives[b.live] : undefined;
-  const baseRef = useRef<number | undefined>(undefined);
-  const prevRun = useRef(run);
-  // Re-arm only on the true→false edge (run ended), not on transient progress==0.
-  if (prevRun.current && !run) baseRef.current = undefined;
-  prevRun.current = run;
-  if (baseRef.current === undefined && liveVal != null && Number.isFinite(liveVal)) {
-    baseRef.current = liveVal;
-  }
+  const [baseline, setBaseline] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!run) setBaseline(undefined);
+      else if (baseline === undefined && liveVal != null && Number.isFinite(liveVal)) setBaseline(liveVal);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [baseline, liveVal, run]);
   // A live row with no real reading yet: hold at its baseline (progress 0) so it
   // doesn't animate up from 0 before the real number arrives.
-  const haveBaseline = baseRef.current !== undefined;
+  const haveBaseline = baseline !== undefined;
   const effProgress = b.live && !haveBaseline ? 0 : progress;
-  const from = baseRef.current ?? b.from ?? 0;
+  const from = baseline ?? b.from ?? 0;
   const v = useApproach(b.target, effProgress, { from });
   return <BenchRow label={b.label} value={b.live && !haveBaseline ? '—' : b.fmt(v)} />;
 }
@@ -105,9 +105,9 @@ export default function P1Dashboard() {
   // stream, so keep a slow poll alive; the high-frequency signal stream below
   // is driven by WebSocket push when connected.
   useEffect(() => {
-    load();
+    const initial = setTimeout(load, 0);
     const id = setInterval(load, running ? 8000 : 5000);
-    return () => clearInterval(id);
+    return () => { clearTimeout(initial); clearInterval(id); };
   }, [load, running]);
 
   // --- Live signal stream over WebSocket (push) ---
@@ -122,7 +122,7 @@ export default function P1Dashboard() {
     }
   }, []);
   const { connected: streaming } = useLiveStream('/api/p1/ws/live', 'ws', running, onLive);
-  streamingRef.current = streaming;
+  useEffect(() => { streamingRef.current = streaming; }, [streaming]);
 
   const start = async () => { setLoading(true); await api.startP1(); await load(); setLoading(false); };
   const stop = async () => { setLoading(true); await api.stopP1(); await load(); setLoading(false); };

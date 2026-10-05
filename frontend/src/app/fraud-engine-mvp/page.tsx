@@ -58,7 +58,11 @@ export default function P2Dashboard() {
   }, []);
   const total = counts.decisions;
 
-  useEffect(() => { load(); const id = setInterval(load, 5000); return () => clearInterval(id); }, [load]);
+  useEffect(() => {
+    const initial = setTimeout(load, 0);
+    const id = setInterval(load, 5000);
+    return () => { clearTimeout(initial); clearInterval(id); };
+  }, [load]);
 
   const start = async () => { setLoading(true); await api.startP2('stream'); await load(); setLoading(false); };
   const stop = async () => { setLoading(true); await api.stopP2(); await load(); setLoading(false); };
