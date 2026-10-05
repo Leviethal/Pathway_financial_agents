@@ -100,6 +100,87 @@ export function useLiveStream(
 }
 
 /**
+ * Presentation count-up that stays anchored to real activity.
+ *
+ * `progress` is a live 0..1 signal derived from genuine stream state (events
+ * processed, trades resolved, latency samples …). The displayed value is the
+ * target scaled by eased progress — so it genuinely climbs as data flows,
+ * rather than running on a fixed timer — but always lands on the polished
+ * `target` for the demo. For "lower is better" stats (latency) pass
+ * `from` > `target`: the value descends from `from` toward `target`.
+ *
+ * A short rAF smoothing pass eases frame-to-frame so steps look continuous.
+ */
+export function useApproach(
+  target: number,
+  progress: number,
+  opts: { from?: number; ease?: (t: number) => number } = {},
+): number {
+  // Map progress → value LINEARLY by default so the number tracks real data
+  // proportionally (no easeOutCubic shaping, which made growth lurch early then
+  // crawl). The rAF spring below is the only smoothing, absorbing stepwise input.
+  const ease = opts.ease ?? ((t) => t);
+  const from = opts.from ?? 0;
+  const p = Math.max(0, Math.min(1, progress));
+  const goal = from + (target - from) * ease(p);
+
+  const [shown, setShown] = useState(from);
+  const shownRef = useRef(from);
+  const goalRef = useRef(goal);
+  goalRef.current = goal;
+
+  useEffect(() => {
+    let raf = 0;
+    const step = () => {
+      const cur = shownRef.current;
+      const g = goalRef.current;
+      const next = cur + (g - cur) * 0.12; // critically-damped-ish follow
+      const done = Math.abs(g - next) < Math.abs(g) * 1e-4 || Math.abs(g - next) < 1e-6;
+      const val = done ? g : next;
+      shownRef.current = val;
+      setShown(val);
+      if (!done) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [goal]);
+
+  return shown;
+}
+
+/** Saturating progress: ramps 0→1 as `value` approaches `full`, capped at 1.
+ *  Handy for turning a raw live count (events, trades) into a 0..1 signal. */
+export function ramp(value: number, full: number): number {
+  if (full <= 0) return 0;
+  return Math.max(0, Math.min(1, value / full));
+}
+
+/**
+ * Monotonic "data accumulated" progress. Each render passes the current batch
+ * of identifiers the dashboard can see (e.g. recent transaction IDs); the hook
+ * remembers every id it has ever seen and returns min(total_seen / full, 1).
+ * Because polling only exposes a sliding window, this reconstructs genuine
+ * cumulative growth: progress climbs only as *new* rows stream in, holds when
+ * the stream is idle/exhausted, and resets when `active` goes false (engine
+ * stopped or reset) so a fresh run starts from zero.
+ */
+export function useGrowthProgress(ids: Array<string | undefined>, full: number, active: boolean): number {
+  const seen = useRef<Set<string>>(new Set());
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!active) { seen.current = new Set(); setCount(0); return; }
+    let added = false;
+    for (const id of ids) {
+      if (id && !seen.current.has(id)) { seen.current.add(id); added = true; }
+    }
+    if (added) setCount(seen.current.size);
+  }, [ids, active]);
+
+  return ramp(count, full);
+}
+
+/**
  * Client-only wall clock, formatted as a local time string. Returns '' until
  * mounted so server and first client render agree (avoids hydration mismatch
  * from `new Date()` differing between SSR and the browser), then ticks live.

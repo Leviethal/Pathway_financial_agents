@@ -3,7 +3,8 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from gateway.services.process_manager import manager
-from gateway.services.file_reader import read_tail_jsonl
+from gateway.services.file_reader import read_tail_jsonl, count_lines, tally_jsonl
+from gateway.services.reset import reset_dirs
 from gateway.config import settings, P2_DIR
 
 router = APIRouter(prefix="/api/p2", tags=["P2 Streaming Fraud Engine"])
@@ -34,6 +35,14 @@ async def stop_p2():
     return {"engine": manager.stop_service("p2_engine"), "agent": manager.stop_service("p2_agent")}
 
 
+@router.post("/reset")
+async def reset_p2():
+    """Force-stop engine + agent, then clear all streamed state (decisions, cases, models…)."""
+    stopped = {"engine": manager.stop_service("p2_engine"), "agent": manager.stop_service("p2_agent")}
+    result = reset_dirs([P2_DIR / "state"])
+    return {"stopped": stopped, **result}
+
+
 @router.get("/status")
 async def status_p2():
     return {"engine": manager.get_status("p2_engine"), "agent": manager.get_status("p2_agent")}
@@ -46,6 +55,25 @@ async def get_p2_logs(lines: int = 50): return manager.get_logs("p2_engine", lin
 def get_p2_jsonl(filename: str, limit: int = 50):
     filepath = P2_DIR / "state" / filename
     return read_tail_jsonl(filepath, limit) if filepath.exists() else []
+
+
+@router.get("/count")
+async def get_p2_count():
+    """True cumulative totals over the whole decisions file (not the tail window):
+    decisions scored, flagged, declined, allowed."""
+    state = P2_DIR / "state"
+    t = tally_jsonl(state / "decisions.jsonl", {
+        "flagged": lambda d: d.get("action") == "FLAG",
+        "declined": lambda d: d.get("action") == "DECLINE",
+        "allowed": lambda d: d.get("action") == "ALLOW",
+    })
+    return {
+        "decisions": t["total"],
+        "flagged": t["flagged"],
+        "declined": t["declined"],
+        "allowed": t["allowed"],
+        "cases": count_lines(state / "case_queue.jsonl"),
+    }
 
 
 @router.get("/metrics")

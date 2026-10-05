@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, WebSocket
 from typing import Dict, Any
 from gateway.services.process_manager import manager
+from gateway.services.reset import reset_dirs
 from gateway.config import settings, P1_DIR
 
 router = APIRouter(prefix="/api/p1", tags=["P1 Trading Agent"])
@@ -32,6 +33,13 @@ async def start_p1():
 
 @router.post("/stop")
 async def stop_p1(): return manager.stop_service("p1")
+
+@router.post("/reset")
+async def reset_p1():
+    """Force-stop the engine, then clear trained model artifacts for a clean slate."""
+    stopped = manager.stop_service("p1")
+    result = reset_dirs([P1_DIR / "models" / "metadata", P1_DIR / "models" / "production"])
+    return {"stopped": stopped, **result}
 
 @router.get("/status")
 async def status_p1(): return manager.get_status("p1")

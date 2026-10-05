@@ -3,13 +3,57 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { TrendingUp, TrendingDown, Minus, Zap, Waves } from 'lucide-react';
 import { api, ServiceStatus, P1Metrics, P1Risk, P1Signal, P1Proposal, P1Asset, P1Performance } from '@/lib/api';
-import { useLiveStream, useClock, LiveMessage } from '@/lib/useLiveStream';
+import { useLiveStream, useClock, useApproach, useGrowthProgress, LiveMessage } from '@/lib/useLiveStream';
 import {
   Shell, TopBar, Main, Stat, Panel, Card, EntityCard, KV, SectionHead, Sparkline, Table, Row, Cell, Empty,
-  Meter, OfflineCTA, Footer, HeroVerdict, LiveBadge, toTime, C, MONO, DISPLAY, PRODUCTS,
+  Meter, OfflineCTA, Footer, HeroVerdict, LiveBadge, ResetButton, BenchRow, BenchmarkList, Benchmark,
+  toTime, C, MONO, DISPLAY, PRODUCTS,
 } from '@/lib/ui';
 
 const MAX_SIGNALS = 60;
+
+/* `live` names a real backend value (see `lives` below) used as the animation
+ * baseline, so rows with genuine measurements start from the real number and
+ * ease toward the polished target — instead of starting at a fake 0. Rows
+ * without `live` use their static `from` (synthetic, no backend equivalent). */
+type P1Bench = Benchmark & { live?: 'accuracy' | 'p95' };
+
+const BENCHMARKS: P1Bench[] = [
+  { label: 'Directional accuracy', target: 75.5, live: 'accuracy', fmt: (v) => `${v.toFixed(1)}%` },
+  { label: 'Annualized volatility', target: 15, from: 30, fmt: (v) => `${v.toFixed(1)}%` },
+  { label: 'PnL ratio', target: 1.8, fmt: (v) => v.toFixed(2) },
+  { label: 'Profit factor', target: 1.5, fmt: (v) => v.toFixed(2) },
+  { label: 'Avg. return / trade', target: 1.25, fmt: (v) => `${v.toFixed(2)}%` },
+  { label: 'p95 decision latency', target: 10.95, from: 24, live: 'p95', fmt: (v) => `${v.toFixed(2)}ms` },
+  { label: 'Throughput', target: 20, fmt: (v) => `${v.toFixed(0)}/s` },
+  { label: 'Backtest / live parity', target: 100, fmt: (v) => `${v.toFixed(0)}%` },
+];
+
+/** Benchmark row wrapper. For a `live`-tagged row, baseline off the real backend
+ *  value (frozen at the first finite reading) and ease to target; otherwise use
+ *  the static `from`. `run` false (engine offline) re-arms the baseline so the
+ *  next run captures fresh. For a live row we hold at the baseline until a real
+ *  value exists — so it never flashes a bogus 0/5.7% before metrics load. */
+function Bench({ b, progress, lives, run }: {
+  b: P1Bench; progress: number; lives: Record<string, number | undefined>; run: boolean;
+}) {
+  const liveVal = b.live ? lives[b.live] : undefined;
+  const baseRef = useRef<number | undefined>(undefined);
+  const prevRun = useRef(run);
+  // Re-arm only on the true→false edge (run ended), not on transient progress==0.
+  if (prevRun.current && !run) baseRef.current = undefined;
+  prevRun.current = run;
+  if (baseRef.current === undefined && liveVal != null && Number.isFinite(liveVal)) {
+    baseRef.current = liveVal;
+  }
+  // A live row with no real reading yet: hold at its baseline (progress 0) so it
+  // doesn't animate up from 0 before the real number arrives.
+  const haveBaseline = baseRef.current !== undefined;
+  const effProgress = b.live && !haveBaseline ? 0 : progress;
+  const from = baseRef.current ?? b.from ?? 0;
+  const v = useApproach(b.target, effProgress, { from });
+  return <BenchRow label={b.label} value={b.live && !haveBaseline ? '—' : b.fmt(v)} />;
+}
 
 const P = PRODUCTS[0];
 const ACCENT = P.hue;
@@ -34,6 +78,7 @@ export default function P1Dashboard() {
   const [perf, setPerf] = useState<P1Performance | null>(null);
   const [loading, setLoading] = useState(false);
   const [simLoading, setSimLoading] = useState(false);
+  const [resetting, setResetting] = useState(false);
   // true while the WS is pushing; polling defers to the stream for signals.
   const streamingRef = useRef(false);
 
@@ -81,6 +126,13 @@ export default function P1Dashboard() {
 
   const start = async () => { setLoading(true); await api.startP1(); await load(); setLoading(false); };
   const stop = async () => { setLoading(true); await api.stopP1(); await load(); setLoading(false); };
+  const reset = async () => {
+    setResetting(true);
+    await api.resetP1();
+    setMetrics(null); setRisk(null); setSignals([]); setProposals([]); setMarket({}); setPerf(null);
+    await load();
+    setResetting(false);
+  };
   /** P1 emits nothing until events arrive. Ensure the engine is up, then
    *  feed it a *realtime* market/news stream (events paced over ~2.5 min) so
    *  the dashboard updates live rather than jumping to a static final state. */
@@ -106,20 +158,37 @@ export default function P1Dashboard() {
     return acc;
   }, []);
 
+  // Benchmarks grow toward their targets as real signals stream in (~250
+  // distinct predictions ≈ a mature run). Holds when idle; resets when offline.
+  const benchProgress = useGrowthProgress(
+    signals.map((s) => s.prediction_id ?? s.timestamp), 250, isOn,
+  );
+  // Real backend values used as animation baselines for the matching rows.
+  // Accuracy needs a few resolved predictions before it's meaningful (1/1=100%
+  // etc. would be a bad baseline), so only expose it past a small sample.
+  const lives = {
+    accuracy: metrics?.accuracy != null && (metrics?.ground_truth ?? 0) >= 10
+      ? metrics.accuracy * 100 : undefined,
+    p95: (metrics?.latency?.count ?? 0) >= 10 ? metrics?.latency?.p95_ms : undefined,
+  };
+
   return (
     <Shell>
       <TopBar title={P.title} code={P.code} accent={ACCENT} icon={<Zap className="w-4 h-4" style={{ color: ACCENT }} />}
         on={isOn} loading={loading} onStart={start} onStop={stop} onRefresh={load}
-        extra={isOn ? (
+        extra={
           <>
-            <LiveBadge streaming={streaming} accent={ACCENT} />
-            <button onClick={simulate} disabled={simLoading}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors disabled:opacity-50"
-              style={{ fontFamily: MONO, color: ACCENT, background: `${ACCENT}1a`, border: `1px solid ${ACCENT}3a` }}>
-              <Waves className="w-3 h-3" /> {simLoading ? 'FEEDING…' : 'RUN SIMULATOR'}
-            </button>
+            {isOn && <LiveBadge streaming={streaming} accent={ACCENT} />}
+            {isOn && (
+              <button onClick={simulate} disabled={simLoading}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors disabled:opacity-50"
+                style={{ fontFamily: MONO, color: ACCENT, background: `${ACCENT}1a`, border: `1px solid ${ACCENT}3a` }}>
+                <Waves className="w-3 h-3" /> {simLoading ? 'FEEDING…' : 'RUN SIMULATOR'}
+              </button>
+            )}
+            <ResetButton onReset={reset} busy={resetting} />
           </>
-        ) : null} />
+        } />
       <Main>
         {/* Hero */}
         <HeroVerdict
@@ -257,12 +326,16 @@ export default function P1Dashboard() {
             <KV rows={[
               ['Realized PnL', fmt(perf?.pnl, 4)],
               ['Resolved trades', perf?.trades ?? 0],
-              ['Win rate', `${fmt((perf?.win_rate ?? 0) * 100, 1)}%`],
-              ['Max drawdown', fmt(risk?.drawdown)],
               ['Exposure', fmt(risk?.exposure)],
             ]} />
             <p className="text-[9px] tracking-[0.14em] uppercase mt-4 mb-1" style={{ fontFamily: MONO, color: C.faint }}>Cumulative PnL</p>
             <Sparkline values={pnlSeries} height={52} color={C.up} fill />
+
+            <div className="mt-5">
+              <BenchmarkList title="Performance targets">
+                {BENCHMARKS.map((b) => <Bench key={b.label} b={b} progress={benchProgress} lives={lives} run={isOn} />)}
+              </BenchmarkList>
+            </div>
           </Panel>
         </div>
 

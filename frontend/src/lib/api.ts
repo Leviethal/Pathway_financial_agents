@@ -151,6 +151,8 @@ export const api = {
   getP1Status: () => fetchJson<ServiceStatus>('/api/p1/status'),
   startP1: () => fetchJson<Record<string, unknown>>('/api/p1/start', { method: 'POST' }),
   stopP1: () => fetchJson<Record<string, unknown>>('/api/p1/stop', { method: 'POST' }),
+  /** Force-stop the engine and delete trained model artifacts for a clean slate. */
+  resetP1: () => fetchJson<Record<string, unknown>>('/api/p1/reset', { method: 'POST' }),
   /** Feed the P1 pipeline a simulated market/news stream. P1 produces no
    *  signals until events arrive, so this is how the dashboard comes alive.
    *  `realtime` paces emission over time (events trickle in), so the dashboard
@@ -174,6 +176,8 @@ export const api = {
   startP2: (mode = 'stream') => fetchJson<Record<string, unknown>>('/api/p2/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode }) }),
   startP2Agent: () => fetchJson<Record<string, unknown>>('/api/p2/start-agent', { method: 'POST' }),
   stopP2: () => fetchJson<Record<string, unknown>>('/api/p2/stop', { method: 'POST' }),
+  /** Force-stop engine + agent and delete all streamed state. */
+  resetP2: () => fetchJson<Record<string, unknown>>('/api/p2/reset', { method: 'POST' }),
   getP2Metrics: () => fetchJson<P2Metrics>('/api/p2/metrics'),
   getP2Decisions: (limit = 50) => fetchJson<P2Decision[]>(`/api/p2/decisions?limit=${limit}`),
   getP2PathwayDecisions: (limit = 50) => fetchJson<P2Decision[]>(`/api/p2/pathway-decisions?limit=${limit}`),
@@ -181,10 +185,14 @@ export const api = {
   getP2SarDrafts: (limit = 20) => fetchJson<Record<string, unknown>[]>(`/api/p2/sar-drafts?limit=${limit}`),
   getP2AnalystNotifications: (limit = 20) => fetchJson<Record<string, unknown>[]>(`/api/p2/analyst-notifications?limit=${limit}`),
   getP2Logs: (lines = 50) => fetchJson<string[]>(`/api/p2/logs?lines=${lines}`),
+  /** True cumulative totals over the whole decisions file (not the tail window). */
+  getP2Count: () => fetchJson<{ decisions: number; flagged: number; declined: number; allowed: number; cases: number }>('/api/p2/count'),
 
   getP3Status: () => fetchJson<ServiceStatus>('/api/p3/status'),
   startP3: () => fetchJson<Record<string, unknown>>('/api/p3/start', { method: 'POST' }),
   stopP3: () => fetchJson<Record<string, unknown>>('/api/p3/stop', { method: 'POST' }),
+  /** Force-stop the pipeline and delete streamed CSV outputs (models kept). */
+  resetP3: () => fetchJson<Record<string, unknown>>('/api/p3/reset', { method: 'POST' }),
   getP3Decisions: (limit = 50) => fetchJson<P3DecisionRecord[]>(`/api/p3/decisions?limit=${limit}`),
   getP3Screened: (limit = 50) => fetchJson<P3ScreenedRecord[]>(`/api/p3/screened?limit=${limit}`),
   getP3AccountWindow: (limit = 50) => fetchJson<Record<string, unknown>[]>(`/api/p3/account-window?limit=${limit}`),
@@ -195,4 +203,6 @@ export const api = {
   getP3PointFeatures: (limit = 50) => fetchJson<Record<string, unknown>[]>(`/api/p3/point-features?limit=${limit}`),
   getP3VelocityFeatures: (limit = 50) => fetchJson<Record<string, unknown>[]>(`/api/p3/velocity-features?limit=${limit}`),
   getP3Logs: (lines = 50) => fetchJson<string[]>(`/api/p3/logs?lines=${lines}`),
+  /** True cumulative totals over the whole output file (not the tail window). */
+  getP3Count: () => fetchJson<{ decisions: number; screened: number; blocked: number; hits: number; flagged: number }>('/api/p3/count'),
 };

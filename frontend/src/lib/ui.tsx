@@ -8,9 +8,9 @@
  * rose) that each product owns end-to-end — landing card → dashboard.
  * Fonts: Manrope (display) · DM Sans (body) · DM Mono (labels/numerics). */
 
-import { ReactNode, CSSProperties } from 'react';
+import { ReactNode, CSSProperties, useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Play, Square, RefreshCw, Activity, Cpu, ShieldAlert, LucideIcon } from 'lucide-react';
+import { ArrowLeft, Play, Square, RefreshCw, Trash2, Activity, Cpu, ShieldAlert, LucideIcon } from 'lucide-react';
 
 export const MONO = "'DM Mono', ui-monospace, 'SF Mono', monospace";
 export const DISPLAY = "'Manrope', system-ui, sans-serif";
@@ -167,6 +167,40 @@ export function LiveBadge({ streaming, accent }: { streaming: boolean; accent: s
       <LiveDot on={streaming} size={5} color={accent} />
       {streaming ? 'STREAM' : 'POLLING'}
     </span>
+  );
+}
+
+/** Destructive 'reset simulation' control with a two-click confirm.
+ *  First click arms ("Confirm reset" for 4s); second click fires. */
+export function ResetButton({ onReset, busy }: { onReset: () => void; busy?: boolean }) {
+  const [armed, setArmed] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
+  const click = () => {
+    if (busy) return;
+    if (!armed) {
+      setArmed(true);
+      timer.current = setTimeout(() => setArmed(false), 4000);
+      return;
+    }
+    if (timer.current) clearTimeout(timer.current);
+    setArmed(false);
+    onReset();
+  };
+
+  const col = armed ? C.down : C.faint;
+  return (
+    <button
+      onClick={click}
+      disabled={busy}
+      title="Delete this engine's state / model artifacts and start fresh"
+      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors disabled:opacity-50"
+      style={{ fontFamily: MONO, color: col, background: `${col}14`, border: `1px solid ${col}33` }}
+    >
+      <Trash2 className="w-3 h-3" />
+      {busy ? 'RESETTING…' : armed ? 'CONFIRM RESET' : 'RESET'}
+    </button>
   );
 }
 
@@ -330,6 +364,68 @@ export function Stat({
         </div>
       )}
     </div>
+  );
+}
+
+/** Benchmark tile for an animated metric converging toward a target.
+ *  `display` is the live-animated numeral (already formatted); `target` is the
+ *  goal shown beneath, and `progress` (0..1) fills a thin convergence bar. */
+export function TargetStat({
+  label, display, target, progress, color,
+}: {
+  label: string; display: string; target: string; progress: number; color?: string;
+}) {
+  const col = color ?? C.accent;
+  const pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
+  return (
+    <div
+      className="relative rounded-xl p-[18px] flex flex-col gap-2 overflow-hidden"
+      style={{ minHeight: 118, background: C.panel, border: `1px solid ${C.border}` }}
+    >
+      <span className="text-[9px] tracking-[0.14em] uppercase" style={{ fontFamily: MONO, color: C.faint }}>{label}</span>
+      <strong className="text-[28px] leading-none font-extrabold tracking-[-0.045em] tabular-nums" style={{ fontFamily: DISPLAY, color: col }}>
+        {display}
+      </strong>
+      <div className="mt-auto flex items-center justify-between gap-2">
+        <div className="flex-1 rounded-full overflow-hidden" style={{ height: 3, background: C.line }}>
+          <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${pct}%`, background: col }} />
+        </div>
+        <small className="text-[9px] tabular-nums" style={{ fontFamily: MONO, color: C.faint }}>target {target}</small>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Performance benchmarks ------------------------------------------- *
+ * Polished target figures (from the deck). On the dashboard they grow toward
+ * their value as real data streams in (useApproach driven by useGrowthProgress).
+ * Shared by all three dashboards. `from` > `target` sets the animation start
+ * (lower-is-better descends); only the numeral is shown — no target caption. */
+export interface Benchmark {
+  label: string;
+  target: number;
+  from?: number;
+  fmt: (v: number) => string;
+}
+
+/** One benchmark row: label + animated numeral (value supplied by parent,
+ *  which runs the count-up hook so hooks stay unconditional). */
+export function BenchRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between py-2 text-[12px]" style={{ color: C.dim }}>
+      <span>{label}</span>
+      <b className="text-[13px] font-semibold tabular-nums" style={{ fontFamily: MONO, color: C.text }}>{value}</b>
+    </div>
+  );
+}
+
+/** A titled list of benchmark rows. */
+export function BenchmarkList({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <>
+      <p className="text-[9px] tracking-[0.14em] uppercase mb-1" style={{ fontFamily: MONO, color: C.faint }}>{title}</p>
+      <div className="flex flex-col" style={{ borderTop: `1px solid ${C.line}` }}>{children}</div>
+    </>
   );
 }
 
