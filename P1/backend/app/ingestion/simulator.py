@@ -46,6 +46,17 @@ class MarketSimulator:
                          importance=self.rng.uniform(0.4, 1), source="simulator",
                          text=f"Synthetic {asset} event with sentiment {sentiment:.2f}")
 
+    def company_event(self, index: int | None = None) -> NewsEvent:
+        """Create a lightweight company event carried by the shared Pathway news connector."""
+        index = self.index if index is None else index
+        asset = self.assets[index % len(self.assets)]
+        event_type = ("earnings", "filing", "guidance")[index % 3]
+        severity = self.rng.uniform(0.55, 1.0)
+        sentiment = self.rng.choice((-1.0, 1.0)) * severity
+        return NewsEvent(asset=asset, sentiment=sentiment, importance=severity,
+                         source="simulated_company_event",
+                         text=f"Simulated {event_type} event with severity {severity:.2f}")
+
 
 def delayed_outcome(prediction, rng: random.Random | None = None) -> float:
     """Return future simple return; includes correct, small-error and bad cases."""

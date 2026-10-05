@@ -26,7 +26,7 @@ def calculate_velocity(transactions, duration=timedelta(minutes=5)):
         account_id=pw.this._pw_instance,
         event_time=pw.this._pw_window_location,
         transaction_count=pw.reducers.count(),
-        outflow=pw.reducers.sum(pw.this.amount),
+        outflow=pw.reducers.sum(pw.coalesce(pw.this.amount, 0.0)),
     )
 
     incoming = pw.temporal.windowby(
@@ -37,8 +37,10 @@ def calculate_velocity(transactions, duration=timedelta(minutes=5)):
     ).reduce(
         account_id=pw.this._pw_instance,
         event_time=pw.this._pw_window_location,
-        inflow=pw.reducers.sum(pw.this.amount),
+        inflow=pw.reducers.sum(pw.coalesce(pw.this.amount, 0.0)),
     )
+
+    rate_per_minute: float = duration.total_seconds() / 60.0
 
     return outgoing.join(
         incoming,
@@ -47,10 +49,10 @@ def calculate_velocity(transactions, duration=timedelta(minutes=5)):
         how=pw.JoinMode.LEFT,
     ).select(
         *pw.left,
-        inflow=pw.coalesce(pw.right.inflow, 0.0),
+        inflow=pw.coalesce(pw.right.inflow, pw.cast(float, 0)),
         total_exchange_amount=(
-            pw.coalesce(pw.left.outflow, 0.0)
-            + pw.coalesce(pw.right.inflow, 0.0)
+            pw.coalesce(pw.left.outflow, pw.cast(float, 0))
+            + pw.coalesce(pw.right.inflow, pw.cast(float, 0))
         ),
-        velocity=pw.left.transaction_count / (duration.total_seconds() / 60.0),
+        velocity=pw.cast(float, pw.left.transaction_count) / rate_per_minute,
     )
